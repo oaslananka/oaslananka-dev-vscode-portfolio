@@ -22,7 +22,7 @@ test('product overview links to policy and terms; policy covers Google access an
   for (const term of ['AdMob', 'Search Console', 'Google Analytics', 'Google Play Console', 'Gmail', 'Google Drive', 'YouTube', 'Limited Use', 'Revocation', 'backup', 'connected client']) {
     assert.ok(privacy.includes(term), term);
   }
-  assert.match(privacy, /developers\.google\.com\/terms\/api-services-user-data-policy/);
+  assert.ok(privacy.includes('](https://developers.google.com/terms/api-services-user-data-policy)'));
   for (const page of Object.values(MCP_PRODUCT_PAGES)) {
     const approvedExternalHosts = new Set(['github.com', 'developers.google.com', 'myaccount.google.com']);
     for (const match of page.body.matchAll(/\]\((https:\/\/[^)]+)\)/g)) {
