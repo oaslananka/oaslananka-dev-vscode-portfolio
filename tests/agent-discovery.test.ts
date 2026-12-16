@@ -267,6 +267,9 @@ test('every canonical Markdown document has frontmatter, canonical URL, and site
     '/glossary',
     '/contact',
     '/privacy',
+    '/mcp',
+    '/mcp/privacy',
+    '/mcp/terms',
   ];
 
   for (const path of paths) {

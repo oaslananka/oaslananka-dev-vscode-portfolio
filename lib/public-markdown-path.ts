@@ -7,6 +7,9 @@ const STATIC_PUBLIC_PATHS = new Set([
   '/glossary',
   '/contact',
   '/privacy',
+  '/mcp',
+  '/mcp/privacy',
+  '/mcp/terms',
 ]);
 
 const DYNAMIC_PUBLIC_PATH = /^\/(projects|articles)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;

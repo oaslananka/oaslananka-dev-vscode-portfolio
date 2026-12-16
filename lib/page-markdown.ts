@@ -3,6 +3,7 @@ import { contentClusterMarkdownLines } from './content-relations';
 import { buildHomepageMarkdown } from './agent-discovery';
 import { escapeMarkdownText } from './discovery';
 import { GLOSSARY_GROUPS } from './glossary';
+import { getMcpProductPage, MCP_POLICY_DATE } from './mcp-products-content';
 import {
   PERSON_ALTERNATE_NAME,
   personIdentityStatement,
@@ -75,6 +76,9 @@ function sitemapLines(): string[] {
     `- [Glossary](${absoluteUrl('/glossary')})`,
     `- [Contact](${absoluteUrl('/contact')})`,
     `- [Privacy](${absoluteUrl('/privacy')})`,
+    `- [MCP Products](${absoluteUrl('/mcp')})`,
+    `- [MCP Products privacy policy](${absoluteUrl('/mcp/privacy')})`,
+    `- [MCP Products terms of use](${absoluteUrl('/mcp/terms')})`,
     `- [Markdown sitemap](${absoluteUrl('/sitemap.md')})`,
     '',
   ];
@@ -445,6 +449,28 @@ export function buildCanonicalPageMarkdown(
 ): CanonicalMarkdownDocument | null {
   const canonicalPath = normalizeCanonicalPublicPath(requestedPath);
   if (!canonicalPath) return null;
+
+  const mcpPage = getMcpProductPage(canonicalPath);
+  if (mcpPage) {
+    return {
+      canonicalPath,
+      body: finish([
+        ...frontmatter({
+          title: mcpPage.title,
+          description: mcpPage.description,
+          canonicalPath,
+          updatedAt: MCP_POLICY_DATE,
+        }),
+        `# ${mcpPage.title}`,
+        '',
+        `Last updated: ${MCP_POLICY_DATE}`,
+        '',
+        mcpPage.body,
+        '',
+        ...sitemapLines(),
+      ]),
+    };
+  }
 
   if (canonicalPath === '/') {
     return { canonicalPath, body: buildHomepageMarkdown(data) };

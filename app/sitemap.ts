@@ -7,6 +7,7 @@ import {
   getSettings,
 } from '@/lib/content';
 import { absoluteUrl } from '@/lib/site-config';
+import { MCP_POLICY_DATE } from '@/lib/mcp-products-content';
 
 function latestDate(dates: Date[]): Date | undefined {
   const timestamp = Math.max(
@@ -43,6 +44,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/glossary'), lastModified: settings.updatedAt, changeFrequency: 'monthly', priority: 0.5 },
     { url: absoluteUrl('/contact'), lastModified: profile.updatedAt, changeFrequency: 'yearly', priority: 0.5 },
     { url: absoluteUrl('/privacy'), lastModified: settings.updatedAt, changeFrequency: 'yearly', priority: 0.3 },
+    { url: absoluteUrl('/mcp'), lastModified: new Date(MCP_POLICY_DATE), changeFrequency: 'monthly', priority: 0.6 },
+    { url: absoluteUrl('/mcp/privacy'), lastModified: new Date(MCP_POLICY_DATE), changeFrequency: 'yearly', priority: 0.3 },
+    { url: absoluteUrl('/mcp/terms'), lastModified: new Date(MCP_POLICY_DATE), changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
