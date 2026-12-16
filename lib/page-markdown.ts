@@ -215,13 +215,13 @@ function buildAiAutomationMarkdown(data: AgentDiscoveryData): string {
     '## Implementation case studies',
     '',
     ...evidence.projects.map((item) =>
-      `- [${escapeMarkdownText(item.title)}](${absoluteUrl(`/projects/${item.slug}`)}): ${escapeMarkdownText(item.description)}`,
+      `- [${escapeMarkdownText(item.title)}](${absoluteUrl('/projects/' + item.slug)}): ${escapeMarkdownText(item.description)}`,
     ),
     '',
     '## Technical writing',
     '',
     ...evidence.articles.map((item) =>
-      `- [${escapeMarkdownText(item.title)}](${absoluteUrl(`/articles/${item.slug}`)}): ${escapeMarkdownText(item.excerpt)}`,
+      `- [${escapeMarkdownText(item.title)}](${absoluteUrl('/articles/' + item.slug)}): ${escapeMarkdownText(item.excerpt)}`,
     ),
     '',
     'AI-assisted output remains subject to applicable technical validation and human review.',
