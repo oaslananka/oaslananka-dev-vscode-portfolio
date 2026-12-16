@@ -59,6 +59,9 @@ function canonicalLinks(): string[] {
     `- [GitHub](${absoluteUrl('/github')}): public repository activity`,
     `- [Glossary](${absoluteUrl('/glossary')}): terminology used across the portfolio`,
     `- [Contact](${absoluteUrl('/contact')}): project, role, and collaboration inquiries`,
+    `- [MCP Products](${absoluteUrl('/mcp')}): authorized engineering and account integrations`,
+    `- [MCP Products privacy policy](${absoluteUrl('/mcp/privacy')}): data access, use, retention and deletion`,
+    `- [MCP Products terms of use](${absoluteUrl('/mcp/terms')}): authorized use and responsibilities`,
   ];
 }
 
