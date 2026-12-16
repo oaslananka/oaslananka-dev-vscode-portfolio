@@ -41,9 +41,64 @@ test('credential-dependent Renovate automation is retired', () => {
   }
 });
 
-test('Dependabot pull requests require explicit Mergify queueing', () => {
+test('Dependabot automatic queue admission is limited to a verified single patch', () => {
   const config = read('.mergify.yml');
-  assert.match(config, /author != dependabot\[bot\]/);
+  const rules = config.split(/^  - name: /m).slice(2);
+  const conditions = (rule: string) =>
+    rule.split('    conditions:\n')[1].split('    actions:\n')[0]
+      .trim().split('\n').map(line => line.trim().replace(/^- /, '').replace(/^"|"$/g, ''));
+  assert.equal(rules.length, 2);
+  assert.deepEqual(conditions(rules[0]), [
+    'base = main', '-draft', 'author != dependabot[bot]',
+  ]);
+  assert.deepEqual(conditions(rules[1]), [
+    'base = main', '-draft', 'author = dependabot[bot]',
+    '#dependabot-dependency-name = 1', '#dependabot-update-type = 1',
+    'dependabot-update-type = version-update:semver-patch',
+    '#files = 2', 'files = package.json', 'files = package-lock.json',
+  ]);
+  assert.equal((config.match(/name: default$/gm) ?? []).length, 3);
+  assert.match(config, /mode: serial/);
+  assert.match(config, /max_parallel_checks: 1/);
+  assert.match(config, /batch_size: 1/);
+  assert.match(config, /max_checks_retries: 0/);
+  // Exercise the exact configured conjunction using documented list semantics.
+  type Metadata = {
+    base: string; draft: boolean; author: string;
+    'dependabot-dependency-name': string[]; 'dependabot-update-type': string[];
+    files: string[];
+  };
+  const patch: Metadata = {
+    base: 'main', draft: false, author: 'dependabot[bot]',
+    'dependabot-dependency-name': ['example'],
+    'dependabot-update-type': ['version-update:semver-patch'],
+    files: ['package.json', 'package-lock.json'],
+  };
+  const matches = (meta: Metadata) => conditions(rules[1]).every(condition => {
+    if (condition === '-draft') return !meta.draft;
+    const [key, value] = condition.split(' = ');
+    if (key.startsWith('#')) {
+      const list = meta[key.slice(1) as keyof Metadata];
+      return Array.isArray(list) && list.length === Number(value);
+    }
+    const actual = meta[key as keyof Metadata];
+    return Array.isArray(actual) ? actual.includes(value) : actual === value;
+  });
+  assert.equal(matches(patch), true);
+  for (const change of [
+    { base: 'release' }, { draft: true }, { author: 'other' },
+    { 'dependabot-dependency-name': [] },
+    { 'dependabot-dependency-name': ['example', 'other'] },
+    { 'dependabot-update-type': [] },
+    { 'dependabot-update-type': ['version-update:semver-major'] },
+    { 'dependabot-update-type': ['version-update:semver-minor'] },
+    { 'dependabot-update-type': ['version-update:semver-patch', 'version-update:semver-major'] },
+    { files: ['.github/workflows/ci.yml', 'package-lock.json'] },
+    { files: ['package.json', 'package-lock.json', '.github/workflows/ci.yml'] },
+    { files: ['package-lock.json'] },
+  ]) {
+    assert.equal(matches({ ...patch, ...change }), false, JSON.stringify(change));
+  }
 });
 
 test('Sonar source scope excludes CI metadata and binary assets', () => {

@@ -12,7 +12,7 @@ Routine npm updates run weekly on Monday at 05:00 Europe/Istanbul with a seven-d
 
 GitHub Actions are checked separately every Monday at 05:30 Europe/Istanbul, also with a seven-day cooldown. Workflow actions stay pinned to immutable commit SHAs; Dependabot updates supported SHA references and their same-line version comments rather than replacing the repository's pinning policy.
 
-Every dependency PR follows the normal protected `main` path. GitHub branch protection and repository rulesets require human approval and the same required CI/security checks as other pull requests, so dependency automation has no merge bypass. The retired Renovate-only dashboard approval, standalone lockfile-maintenance job, and dev-only automerge behavior are intentionally not reproduced; lockfile changes are reviewed with the dependency PR that generated them.
+Every dependency PR follows the normal protected `main` path and the same required CI/security checks as other pull requests. The serial Mergify queue admits only single, positively identified npm patch updates from Dependabot touching exactly package.json and package-lock.json automatically; other dependency PRs require explicit maintainer queueing. See [merge queue operations](merge-queue.md). Lockfile changes remain reviewable with their dependency PR; automatic admission never bypasses GitHub protection.
 
 ## Local hooks
 

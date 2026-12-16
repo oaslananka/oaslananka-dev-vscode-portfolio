@@ -16,11 +16,11 @@ This keeps queue validation on the original pull request instead of relying on s
 
 ## Automatic queueing
 
-Non-draft pull requests targeting `main` are submitted to the `default` queue automatically.
+Eligible non-draft pull requests targeting `main` are submitted to the `default` queue automatically.
 
 Mergify reads the active GitHub branch protections and rulesets and applies those requirements to queue processing. Required check names are intentionally not duplicated in `.mergify.yml`, which avoids configuration drift between GitHub and Mergify.
 
-Human-authored pull requests targeting `main` are auto-queued once GitHub's required gates pass. Dependabot pull requests are deliberately excluded from the auto-queue rule: they remain open after CI and require an explicit human `@Mergifyio queue` command before entering the merge queue. This prevents a green dependency PR—especially a major update—from merging solely because repository rules require zero approving reviews.
+Human-authored pull requests targeting `main` retain the existing automatic queue rule. Dependabot is eligible for automatic admission only when Mergify reports exactly one dependency name and exactly one update type, `version-update:semver-patch`. The changed files must be exactly package.json and package-lock.json. This is a deliberately narrow starting policy, not a guarantee of dependency compatibility. Major, minor, multi-package, workflow, missing or ambiguous update metadata must be reviewed and queued explicitly by a maintainer. All updates use the same serial queue and GitHub-required gates; automatic admission does not approve a PR or bypass a failing check.
 
 ## Protection policy
 
