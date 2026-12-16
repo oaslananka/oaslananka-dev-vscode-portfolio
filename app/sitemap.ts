@@ -39,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/'), lastModified: homeUpdated, changeFrequency: 'weekly', priority: 1 },
     { url: absoluteUrl('/about'), lastModified: profile.updatedAt, changeFrequency: 'monthly', priority: 0.9 },
     { url: absoluteUrl('/projects'), lastModified: latestProject, changeFrequency: 'weekly', priority: 0.9 },
+    { url: absoluteUrl('/ai-automation'), changeFrequency: 'monthly', priority: 0.8 },
     { url: absoluteUrl('/articles'), lastModified: latestPost, changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/github'), lastModified: homeUpdated, changeFrequency: 'weekly', priority: 0.6 },
     { url: absoluteUrl('/glossary'), lastModified: settings.updatedAt, changeFrequency: 'monthly', priority: 0.5 },

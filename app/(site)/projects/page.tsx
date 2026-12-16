@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { VscFolderOpened, VscGithub, VscLinkExternal } from '@/components/UiIcons';
 
 import ContentDomainGrid from '@/components/ContentDomainGrid';
@@ -160,6 +161,11 @@ export default async function ProjectsPage() {
             </div>
           </section>
         ) : null}
+
+        <p className={styles.subtitle}>
+          Explore <Link href="/ai-automation">AI automation and agent workflows</Link>
+          {" "}connecting MCP-based engineering tools with verifiable outcomes.
+        </p>
 
         <ContentDomainGrid
           projects={projects}

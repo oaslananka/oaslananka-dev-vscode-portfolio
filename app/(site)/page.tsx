@@ -125,6 +125,10 @@ export default async function HomePage() {
               <VscBriefcase size={16} aria-hidden="true" />
               Experience
             </Link>
+            <Link href="/ai-automation">
+              <VscServer size={16} aria-hidden="true" />
+              AI Automation
+            </Link>
             <Link href="/glossary">
               <VscBook size={16} aria-hidden="true" />
               Glossary

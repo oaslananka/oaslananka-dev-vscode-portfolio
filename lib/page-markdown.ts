@@ -1,4 +1,9 @@
 import type { AgentDiscoveryData } from './agent-discovery';
+import {
+  AI_AUTOMATION_DESCRIPTION,
+  AI_AUTOMATION_PRACTICES,
+  resolveAiAutomationEvidence,
+} from './ai-automation-content';
 import { contentClusterMarkdownLines } from './content-relations';
 import { buildHomepageMarkdown } from './agent-discovery';
 import { escapeMarkdownText } from './discovery';
@@ -70,6 +75,7 @@ function sitemapLines(): string[] {
     '',
     `- [Home](${absoluteUrl('/')})`,
     `- [About](${absoluteUrl('/about')})`,
+    `- [AI automation](${absoluteUrl('/ai-automation')})`,
     `- [Projects](${absoluteUrl('/projects')})`,
     `- [Articles](${absoluteUrl('/articles')})`,
     `- [GitHub](${absoluteUrl('/github')})`,
@@ -181,6 +187,47 @@ function buildAboutMarkdown(data: AgentDiscoveryData): string {
 
   lines.push(...sitemapLines());
   return finish(lines);
+}
+
+function buildAiAutomationMarkdown(data: AgentDiscoveryData): string {
+  const evidence = resolveAiAutomationEvidence(data.projects, data.posts);
+  return finish([
+    ...frontmatter({
+      title: `AI Automation & AI Agent Workflows | ${data.profile.name}`,
+      description: AI_AUTOMATION_DESCRIPTION,
+      canonicalPath: '/ai-automation',
+      updatedAt: data.profile.updatedAt,
+    }),
+    '# AI automation and agent workflows',
+    '',
+    `By [${escapeMarkdownText(data.profile.name)}](${absoluteUrl('/about')}) — also known as oaslananka.`,
+    '',
+    AI_AUTOMATION_DESCRIPTION,
+    '',
+    '## Engineering approach',
+    '',
+    ...AI_AUTOMATION_PRACTICES.flatMap((item) => [
+      `### ${escapeMarkdownText(item.title)}`,
+      '',
+      escapeMarkdownText(item.description),
+      '',
+    ]),
+    '## Implementation case studies',
+    '',
+    ...evidence.projects.map((item) =>
+      `- [${escapeMarkdownText(item.title)}](${absoluteUrl(`/projects/${item.slug}`)}): ${escapeMarkdownText(item.description)}`,
+    ),
+    '',
+    '## Technical writing',
+    '',
+    ...evidence.articles.map((item) =>
+      `- [${escapeMarkdownText(item.title)}](${absoluteUrl(`/articles/${item.slug}`)}): ${escapeMarkdownText(item.excerpt)}`,
+    ),
+    '',
+    'AI-assisted output remains subject to applicable technical validation and human review.',
+    '',
+    ...sitemapLines(),
+  ]);
 }
 
 function buildProjectsMarkdown(data: AgentDiscoveryData): string {
@@ -474,6 +521,9 @@ export function buildCanonicalPageMarkdown(
 
   if (canonicalPath === '/') {
     return { canonicalPath, body: buildHomepageMarkdown(data) };
+  }
+  if (canonicalPath === '/ai-automation') {
+    return { canonicalPath, body: buildAiAutomationMarkdown(data) };
   }
   if (canonicalPath === '/about') {
     return { canonicalPath, body: buildAboutMarkdown(data) };

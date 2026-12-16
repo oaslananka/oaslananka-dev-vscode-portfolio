@@ -125,6 +125,7 @@ export function buildLlmsText({
     '',
     `- [Home](${absoluteUrl('/')}): Portfolio overview`,
     `- [About](${absoluteUrl('/about')}): Background, experience and expertise`,
+    `- [AI automation](${absoluteUrl('/ai-automation')}): Agent workflows, MCP integrations and project evidence`,
     `- [Projects](${absoluteUrl('/projects')}): Selected engineering work`,
     `- [Articles](${absoluteUrl('/articles')}): Technical writing`,
     `- [GitHub](${absoluteUrl('/github')}): Open-source activity`,
