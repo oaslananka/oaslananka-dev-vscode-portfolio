@@ -35,21 +35,39 @@ function validPng(b) {
     && b.subarray(-8, -4).toString('ascii') === 'IEND';
 }
 const JPEG_FRAME_MARKERS = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf]);
+const JPEG_SCAN_OR_END = new Set([0xda, 0xd9]);
+function jpegEnvelopeValid(b) {
+  return b.length >= 24 && b[0] === 255 && b[1] === 216 && b.at(-2) === 255 && b.at(-1) === 217;
+}
+function readJpegMarker(b, i) {
+  if (b[i] !== 255) return null;
+  i++;
+  while (b[i] === 255) i++;
+  return { marker: b[i], i: i + 1 };
+}
+function jpegStandalone(marker) {
+  return marker === 0x00 || marker === 0xd8 || (marker >= 0xd0 && marker <= 0xd7);
+}
+function jpegSegmentLength(b, i) {
+  if (i + 2 > b.length) return -1;
+  const length = b.readUInt16BE(i);
+  return length >= 2 && i + length <= b.length ? length : -1;
+}
+function jpegFrameValid(b, i, length) {
+  return length >= 7 && dimensions(b.readUInt16BE(i + 3), b.readUInt16BE(i + 5));
+}
 function validJpeg(b) {
-  if (b.length < 24 || b[0] !== 255 || b[1] !== 216 || b.at(-2) !== 255 || b.at(-1) !== 217) return false;
+  if (!jpegEnvelopeValid(b)) return false;
   for (let i = 2; i < b.length - 10;) {
-    if (b[i++] !== 255) return false;
-    while (b[i] === 255) i++;
-    const marker = b[i++];
-    if (marker === 0xda || marker === 0xd9) break;
-    if (marker === 0x00 || marker === 0xd8 || (marker >= 0xd0 && marker <= 0xd7)) continue;
-    if (i + 2 > b.length) return false;
-    const length = b.readUInt16BE(i);
-    if (length < 2 || i + length > b.length) return false;
-    if (JPEG_FRAME_MARKERS.has(marker)) {
-      return length >= 7 && dimensions(b.readUInt16BE(i + 3), b.readUInt16BE(i + 5));
-    }
-    i += length;
+    const segment = readJpegMarker(b, i);
+    if (!segment) return false;
+    const { marker, i: next } = segment;
+    if (JPEG_SCAN_OR_END.has(marker)) break;
+    if (jpegStandalone(marker)) { i = next; continue; }
+    const length = jpegSegmentLength(b, next);
+    if (length < 0) return false;
+    if (JPEG_FRAME_MARKERS.has(marker)) return jpegFrameValid(b, next, length);
+    i = next + length;
   }
   return false;
 }
