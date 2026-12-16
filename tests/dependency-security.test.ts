@@ -71,6 +71,11 @@ test('production dependency ranges remain at or above audited floors', () => {
   assert.equal(manifest.devDependencies['eslint-config-next'], manifest.dependencies.next);
   assert.equal(manifest.overrides?.next, '$next');
   assertAtLeast(manifest.overrides?.sharp, '0.35.4', 'sharp');
+  assertAtLeast(manifest.overrides?.['glob@^13.0.0'], '14.0.9', 'glob');
+  assertAtLeast(manifest.overrides?.['minimatch@^10.0.0'], '11.0.13', 'minimatch');
+  assertAtLeast(manifest.overrides?.['cross-spawn@^7.0.0'], '7.1.2', 'cross-spawn');
+  assertAtLeast(manifest.overrides?.['semver@^6.0.0'], '6.3.2', 'semver 6');
+  assertAtLeast(manifest.overrides?.['semver@^7.0.0'], '7.8.6', 'semver 7');
 });
 
 test('security workflow blocks high-severity production dependency findings', () => {
@@ -83,7 +88,7 @@ test('Python CI tooling is wheel-only and hash locked', () => {
 
   assert.match(requirements, /^pre-commit==4\.6\.2\s+\\/m);
   assert.match(requirements, /^virtualenv==21\.14\.13\s+\\/m);
-  assert.match(requirements, /^filelock==4\.2\.4\s+\\/m);
+  assert.match(requirements, /^filelock==4\.6\.1\s+\\/m);
   assert.match(requirements, /^packaging==26\.3\s+\\/m);
   assert.match(requirements, /--hash=sha256:/);
   assert.match(preCommit, /minimum_pre_commit_version: ['"]4\.6\.2['"]/);
