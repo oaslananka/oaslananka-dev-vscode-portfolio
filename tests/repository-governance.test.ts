@@ -43,21 +43,27 @@ test('credential-dependent Renovate automation is retired', () => {
 
 test('Dependabot automatic queue admission is limited to a verified single patch', () => {
   const config = read('.mergify.yml');
-  const rules = config.split(/^  - name: /m).slice(2);
-  const conditions = (rule: string) =>
-    rule.split('    conditions:\n')[1].split('    actions:\n')[0]
-      .trim().split('\n').map(line => line.trim().replace(/^- /, '').replace(/^"|"$/g, ''));
-  assert.equal(rules.length, 2);
-  assert.deepEqual(conditions(rules[0]), [
-    'base = main', '-draft', 'author != dependabot[bot]',
-  ]);
-  assert.deepEqual(conditions(rules[1]), [
-    'base = main', '-draft', 'author = dependabot[bot]',
-    '#dependabot-dependency-name = 1', '#dependabot-update-type = 1',
-    'dependabot-update-type = version-update:semver-patch',
-    '#files = 2', 'files = package.json', 'files = package-lock.json',
-  ]);
-  assert.equal((config.match(/name: default$/gm) ?? []).length, 3);
+  assert.doesNotMatch(config, /pull_request_rules:|autoqueue:/);
+  const admission = config.split('merge_protections_settings:\n')[1];
+  assert.equal(admission, [
+    '  auto_merge_conditions:',
+    '    - base = main',
+    '    - -draft',
+    '    - or:',
+    '        - author != dependabot[bot]',
+    '        - and:',
+    '            - author = dependabot[bot]',
+    '            - "#dependabot-dependency-name = 1"',
+    '            - "#dependabot-update-type = 1"',
+    '            - "dependabot-update-type = version-update:semver-patch"',
+    '            - "#files = 2"',
+    '            - files = package.json',
+    '            - files = package-lock.json',
+    '',
+  ].join('\n'));
+  const conditions = [...admission.matchAll(/^ {12}- (.+)$/gm)]
+    .map(([, value]) => value.replace(/^"|"$/g, ''));
+  assert.equal((config.match(/name: default$/gm) ?? []).length, 1);
   assert.match(config, /mode: serial/);
   assert.match(config, /max_parallel_checks: 1/);
   assert.match(config, /batch_size: 1/);
@@ -74,7 +80,7 @@ test('Dependabot automatic queue admission is limited to a verified single patch
     'dependabot-update-type': ['version-update:semver-patch'],
     files: ['package.json', 'package-lock.json'],
   };
-  const matches = (meta: Metadata) => conditions(rules[1]).every(condition => {
+  const matches = (meta: Metadata) => meta.base === 'main' && !meta.draft && conditions.every(condition => {
     if (condition === '-draft') return !meta.draft;
     const [key, value] = condition.split(' = ');
     if (key.startsWith('#')) {
@@ -84,7 +90,14 @@ test('Dependabot automatic queue admission is limited to a verified single patch
     const actual = meta[key as keyof Metadata];
     return Array.isArray(actual) ? actual.includes(value) : actual === value;
   });
+  const eligible = (meta: Metadata) =>
+    meta.base === 'main' && !meta.draft &&
+    (meta.author !== 'dependabot[bot]' || matches(meta));
   assert.equal(matches(patch), true);
+  assert.equal(eligible(patch), true);
+  assert.equal(eligible({ ...patch, author: 'maintainer', files: ['README.md'] }), true);
+  assert.equal(eligible({ ...patch, author: 'maintainer', draft: true }), false);
+  assert.equal(eligible({ ...patch, author: 'maintainer', base: 'release' }), false);
   for (const change of [
     { base: 'release' }, { draft: true }, { author: 'other' },
     { 'dependabot-dependency-name': [] },
@@ -98,6 +111,9 @@ test('Dependabot automatic queue admission is limited to a verified single patch
     { files: ['package-lock.json'] },
   ]) {
     assert.equal(matches({ ...patch, ...change }), false, JSON.stringify(change));
+    if (!('author' in change)) {
+      assert.equal(eligible({ ...patch, ...change }), false, JSON.stringify(change));
+    }
   }
 });
 
