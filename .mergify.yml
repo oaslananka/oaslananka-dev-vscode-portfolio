@@ -8,12 +8,17 @@ queue_rules:
     max_checks_retries: 0
     merge_method: squash
 
-pull_request_rules:
-  - name: queue ready main pull requests
-    conditions:
-      - base = main
-      - -draft
-      - author != dependabot[bot]
-    actions:
-      queue:
-        name: default
+merge_protections_settings:
+  auto_merge_conditions:
+    - base = main
+    - -draft
+    - or:
+        - author != dependabot[bot]
+        - and:
+            - author = dependabot[bot]
+            - "#dependabot-dependency-name = 1"
+            - "#dependabot-update-type = 1"
+            - "dependabot-update-type = version-update:semver-patch"
+            - "#files = 2"
+            - files = package.json
+            - files = package-lock.json

@@ -41,9 +41,80 @@ test('credential-dependent Renovate automation is retired', () => {
   }
 });
 
-test('Dependabot pull requests require explicit Mergify queueing', () => {
+test('Dependabot automatic queue admission is limited to a verified single patch', () => {
   const config = read('.mergify.yml');
-  assert.match(config, /author != dependabot\[bot\]/);
+  assert.doesNotMatch(config, /pull_request_rules:|autoqueue:/);
+  const admission = config.split('merge_protections_settings:\n')[1];
+  assert.equal(admission, [
+    '  auto_merge_conditions:',
+    '    - base = main',
+    '    - -draft',
+    '    - or:',
+    '        - author != dependabot[bot]',
+    '        - and:',
+    '            - author = dependabot[bot]',
+    '            - "#dependabot-dependency-name = 1"',
+    '            - "#dependabot-update-type = 1"',
+    '            - "dependabot-update-type = version-update:semver-patch"',
+    '            - "#files = 2"',
+    '            - files = package.json',
+    '            - files = package-lock.json',
+    '',
+  ].join('\n'));
+  const conditions = [...admission.matchAll(/^ {12}- (.+)$/gm)]
+    .map(([, value]) => value.replace(/^"|"$/g, ''));
+  assert.equal((config.match(/name: default$/gm) ?? []).length, 1);
+  assert.match(config, /mode: serial/);
+  assert.match(config, /max_parallel_checks: 1/);
+  assert.match(config, /batch_size: 1/);
+  assert.match(config, /max_checks_retries: 0/);
+  // Exercise the exact configured conjunction using documented list semantics.
+  type Metadata = {
+    base: string; draft: boolean; author: string;
+    'dependabot-dependency-name': string[]; 'dependabot-update-type': string[];
+    files: string[];
+  };
+  const patch: Metadata = {
+    base: 'main', draft: false, author: 'dependabot[bot]',
+    'dependabot-dependency-name': ['example'],
+    'dependabot-update-type': ['version-update:semver-patch'],
+    files: ['package.json', 'package-lock.json'],
+  };
+  const matches = (meta: Metadata) => meta.base === 'main' && !meta.draft && conditions.every(condition => {
+    if (condition === '-draft') return !meta.draft;
+    const [key, value] = condition.split(' = ');
+    if (key.startsWith('#')) {
+      const list = meta[key.slice(1) as keyof Metadata];
+      return Array.isArray(list) && list.length === Number(value);
+    }
+    const actual = meta[key as keyof Metadata];
+    return Array.isArray(actual) ? actual.includes(value) : actual === value;
+  });
+  const eligible = (meta: Metadata) =>
+    meta.base === 'main' && !meta.draft &&
+    (meta.author !== 'dependabot[bot]' || matches(meta));
+  assert.equal(matches(patch), true);
+  assert.equal(eligible(patch), true);
+  assert.equal(eligible({ ...patch, author: 'maintainer', files: ['README.md'] }), true);
+  assert.equal(eligible({ ...patch, author: 'maintainer', draft: true }), false);
+  assert.equal(eligible({ ...patch, author: 'maintainer', base: 'release' }), false);
+  for (const change of [
+    { base: 'release' }, { draft: true }, { author: 'other' },
+    { 'dependabot-dependency-name': [] },
+    { 'dependabot-dependency-name': ['example', 'other'] },
+    { 'dependabot-update-type': [] },
+    { 'dependabot-update-type': ['version-update:semver-major'] },
+    { 'dependabot-update-type': ['version-update:semver-minor'] },
+    { 'dependabot-update-type': ['version-update:semver-patch', 'version-update:semver-major'] },
+    { files: ['.github/workflows/ci.yml', 'package-lock.json'] },
+    { files: ['package.json', 'package-lock.json', '.github/workflows/ci.yml'] },
+    { files: ['package-lock.json'] },
+  ]) {
+    assert.equal(matches({ ...patch, ...change }), false, JSON.stringify(change));
+    if (!('author' in change)) {
+      assert.equal(eligible({ ...patch, ...change }), false, JSON.stringify(change));
+    }
+  }
 });
 
 test('Sonar source scope excludes CI metadata and binary assets', () => {

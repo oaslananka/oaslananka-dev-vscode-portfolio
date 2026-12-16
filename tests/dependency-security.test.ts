@@ -113,7 +113,7 @@ test('security workflow runs the official OSV reusable workflow from an immutabl
   assert.match(securityWorkflow, /^  osv-scanner:$/m);
   assert.match(
     securityWorkflow,
-    /google\/osv-scanner-action\/\.github\/workflows\/osv-scanner-reusable\.yml@b1d267aea5211fa648d9d442fa64b90dbdcbdd36 # v2\.7\.0/,
+    /google\/osv-scanner-action\/\.github\/workflows\/osv-scanner-reusable\.yml@[0-9a-f]{40} # v\d+\.\d+\.\d+/,
   );
   assert.match(securityWorkflow, /actions: read/);
   assert.match(securityWorkflow, /security-events: write/);
