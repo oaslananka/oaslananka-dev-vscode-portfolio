@@ -69,7 +69,7 @@ test('Sismo Smart copy reflects monitoring R&D rather than an earthquake early-w
 
   assert.match(claims, /building.motion|structural monitoring|sensor.to.recording/i);
   assert.match(project.longDescription, /not an earthquake early.warning service/i);
-  assert.match(projectAuthoritySections['sismo-smart'], /https:\/\/sismosmart\.com\/en/);
+  assert.ok((projectAuthoritySections['sismo-smart'] ?? '').includes('[Sismo Smart official website](https://sismosmart.com/en)'));
   assert.ok(authoritySettingsRefresh.keywords.includes('building motion monitoring'));
   assert.doesNotMatch(authoritySettingsRefresh.keywords.join(' '), /earthquake early warning/i);
   assert.match(project.longDescription, /qualified interpretation/i);
