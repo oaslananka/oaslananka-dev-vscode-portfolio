@@ -8,6 +8,7 @@ import {
 } from '@/lib/content';
 import { absoluteUrl } from '@/lib/site-config';
 import { MCP_POLICY_DATE } from '@/lib/mcp-products-content';
+import { resolveAiAutomationEvidence } from '@/lib/ai-automation-content';
 
 function latestDate(dates: Date[]): Date | undefined {
   const timestamp = Math.max(
@@ -26,6 +27,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getSettings(),
   ]);
 
+  const aiEvidence = resolveAiAutomationEvidence(projects, posts);
+  const aiAutomationUpdated = latestDate([
+    profile.updatedAt,
+    ...aiEvidence.projects.map((project) => project.updatedAt),
+    ...aiEvidence.articles.map((post) => post.updatedAt),
+  ]);
   const latestProject = latestDate(projects.map((project) => project.updatedAt));
   const latestPost = latestDate(posts.map((post) => post.updatedAt));
   const homeUpdated = latestDate([
@@ -39,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/'), lastModified: homeUpdated, changeFrequency: 'weekly', priority: 1 },
     { url: absoluteUrl('/about'), lastModified: profile.updatedAt, changeFrequency: 'monthly', priority: 0.9 },
     { url: absoluteUrl('/projects'), lastModified: latestProject, changeFrequency: 'weekly', priority: 0.9 },
-    { url: absoluteUrl('/ai-automation'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: absoluteUrl('/ai-automation'), lastModified: aiAutomationUpdated, changeFrequency: 'monthly', priority: 0.8 },
     { url: absoluteUrl('/articles'), lastModified: latestPost, changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/github'), lastModified: homeUpdated, changeFrequency: 'weekly', priority: 0.6 },
     { url: absoluteUrl('/glossary'), lastModified: settings.updatedAt, changeFrequency: 'monthly', priority: 0.5 },
