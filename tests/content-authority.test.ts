@@ -47,9 +47,40 @@ test('Sismo Smart case study is featured and preserves public evidence boundarie
   assert.equal(project.repo, '');
   assert.equal(project.link, '');
   assert.match(project.longDescription, /## Public evidence boundary/);
-  assert.match(project.longDescription, /customer names, deployment quantities/);
+  assert.match(project.longDescription, /completed pilot deployments, monitoring accuracy/);
   assert.doesNotMatch(project.longDescription, /customer names?:? [A-Z]/);
   assert.doesNotMatch(project.longDescription, /\d+ deployments?/i);
+});
+
+test('Sismo Smart copy reflects monitoring R&D rather than an earthquake early-warning service', () => {
+  const project = defaultProjects.find((item) => item.slug === 'sismo-smart');
+  const role = defaultProfile.experience.find((item) => item.company === 'Sismo Smart');
+  assert.ok(project);
+  assert.ok(role);
+
+  const claims = [
+    project.description,
+    project.longDescription,
+    ...project.outcomes,
+    role.description,
+    ...role.points,
+    projectAuthoritySections['sismo-smart'],
+  ].join(' ');
+
+  assert.match(claims, /building.motion|structural monitoring|sensor.to.recording/i);
+  assert.match(project.longDescription, /not an earthquake early.warning service/i);
+  assert.ok((projectAuthoritySections['sismo-smart'] ?? '').includes('[Sismo Smart official website](https://sismosmart.com/en)'));
+  assert.ok(authoritySettingsRefresh.keywords.includes('building motion monitoring'));
+  assert.doesNotMatch(authoritySettingsRefresh.keywords.join(' '), /earthquake early warning/i);
+  assert.match(project.longDescription, /qualified interpretation/i);
+  assert.match(project.longDescription, /subject to validation|require validation/i);
+  assert.doesNotMatch(claims, /earthquake early.warning platform|sensor.to.alert/i);
+  assert.doesNotMatch(role.description ?? '', /early.warning/i);
+
+  // This separate, dated role is historical; do not erase the owner's prior work.
+  const historical = defaultProfile.experience.find((item) => item.period === '2022 — 2024');
+  assert.ok(historical);
+  assert.match(historical.description ?? '', /early.warning platform/i);
 });
 
 test('canonical profile uses approved companies and precise tenure wording', () => {
@@ -146,11 +177,26 @@ test('portfolio revision migration matches canonical profile and Sismo data', as
   assert.doesNotMatch(migration, /resume_url\s*=/);
 
   const parsed = parsedPortfolioJson(migration);
+  const historicalExperience = parsed.find((item) =>
+    Array.isArray(item) && item.some((entry) =>
+      typeof entry === 'object' && entry !== null &&
+      (entry as { company?: unknown }).company === 'Sismo Smart',
+    ),
+  );
+  assert.ok(historicalExperience, 'migration must preserve the original profile snapshot');
+  assert.notDeepEqual(historicalExperience, defaultProfile.experience);
+  const historicalOutcomes = parsed.find((item) =>
+    Array.isArray(item) && item.some((entry) =>
+      typeof entry === 'string' && entry.includes('Sensor-to-alert'),
+    ),
+  );
+  assert.ok(historicalOutcomes, 'migration must preserve its original outcomes snapshot');
+  assert.notDeepEqual(historicalOutcomes, sismo.outcomes);
+  // This applied migration is an immutable historical snapshot. Current copy may
+  // improve without rewriting what the migration recorded at the time.
   for (const expected of [
-    defaultProfile.experience,
     defaultProfile.education,
     sismo.tags,
-    sismo.outcomes,
     sismo.media,
     sismo.links,
   ]) {

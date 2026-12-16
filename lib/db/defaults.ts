@@ -77,9 +77,9 @@ export const defaultProfile: DefaultProfile = {
       role: 'Founder & Lead Engineer',
       company: 'Sismo Smart',
       period: '2025 — Present',
-      description: 'Earthquake early warning and structural health monitoring',
+      description: 'Building-motion recording and structural monitoring research and development',
       points: [
-        'Lead the sensor-to-alert product architecture across embedded hardware, edge processing, secure telemetry and backend services',
+        'Design the proposed sensor-to-monitoring architecture across embedded hardware, edge data acquisition, secure telemetry and engineering review workflows',
         'Design compact sensing hardware and PCB revisions around power, connectivity and field-service constraints',
         'Build observable device-to-cloud paths with health signals, bounded buffering and deployment diagnostics',
         'Develop and evaluate signal-processing and ML workflows without presenting unverified field performance as a public claim',
@@ -166,26 +166,26 @@ const baseDefaultProjects: DefaultProject[] = [
     slug: 'sismo-smart',
     title: 'Sismo Smart',
     description:
-      'A public case study of an earthquake early-warning and structural-health-monitoring platform spanning sensing, edge processing, secure telemetry, and operator alerts.',
+      'An engineering case study of Sismo Smart\'s proposed building-motion recording and structural monitoring system, spanning sensing, edge data acquisition, secure telemetry and qualified review.',
     longDescription: `## The engineering problem
 
-Earthquake early warning and structural health monitoring depend on a complete physical-to-digital chain. Sensor quality, timing, device health, connectivity and alert delivery all affect whether a signal can become useful operational information. The engineering problem is therefore wider than a classifier or dashboard: the system must preserve trustworthy measurements, make degraded behavior visible and keep safety-sensitive claims inside the evidence actually available.
+Building-motion monitoring depends on a physical-to-digital measurement chain. Sensor noise, calibration, timing, placement, device health, connectivity and recording provenance determine whether acceleration data can support an engineering review. The proposed system must preserve interpretable measurements, expose degraded data quality and keep safety-sensitive conclusions within verified evidence. Sismo Smart is not an earthquake early-warning service, does not promise advance warnings and cannot certify a building safe.
 
 ## My role
 
-As Founder & Lead Engineer, I lead the system architecture across sensing hardware, embedded and edge software, secure device-to-cloud communication, backend services and operational diagnostics. I connect structural-engineering interpretation with the software boundaries needed to test, deploy and support the product.
+As Founder & Lead Engineer, I lead the system architecture across sensing hardware, embedded and edge software, secure device-to-cloud communication, backend services and operational diagnostics. I connect structural-engineering interpretation with the software boundaries needed to develop, test and evaluate the proposed monitoring system.
 
 ## System boundary
 
-The public architecture is sensor → edge device → secure backend → operator alert. Devices acquire and qualify measurements, retain bounded data when connectivity is unavailable and report health alongside telemetry. Backend services authenticate devices, ingest events, preserve traceability and expose information to alerting and operator workflows. Exact hardware revisions, customer environments and deployment topology remain confidential.
+The proposed architecture is sensor → edge device → secure backend → engineering review. Intended functions include acquiring and qualifying motion measurements, bounded buffering during connectivity interruptions and device health reporting. Backend services are designed to authenticate devices, preserve recording provenance and support qualified interpretation, not public earthquake alerts. Hardware revisions, pilot environments and deployment topology remain subject to validation.
 
 ## Reliability and validation
 
-The engineering approach separates signal-processing experiments, deterministic software checks, hardware validation and field evidence. Recorded inputs and simulators support repeatable software tests; device diagnostics expose power, connectivity, clock and sensor state; release work includes configuration contracts, update paths and recovery procedures. A passing test or model result is not presented as a safety certification.
+The engineering plan separates signal-processing experiments, deterministic software checks, hardware validation and field evidence. Recorded inputs and simulators can support repeatable software tests; intended diagnostics cover power, connectivity, clock and sensor state. These methods require validation with real installations before product-performance claims. A test, vibration recording or model result alone is not a building safety assessment or certification.
 
 ## Public evidence boundary
 
-This case study explains architecture, ownership and verification discipline. It does not publish customer names, deployment quantities, private datasets, commercial terms, detection accuracy, alert latency or certification claims. Those limits are intentional: public content should not imply evidence that cannot be independently inspected.
+This case study explains a proposed architecture, technical ownership and a verification plan. It does not claim completed pilot deployments, monitoring accuracy, field reliability, customer adoption, advance warning time or safety certification. Those limits are intentional: a research and development plan must not be presented as measured operational performance.
 
 ## Outcome
 
@@ -198,8 +198,8 @@ Sismo Smart connects my civil and structural engineering background with embedde
     repo: '',
     tags: ['Embedded Systems', 'IoT', 'Structural Health Monitoring', 'Edge AI'],
     outcomes: [
-      'Sensor-to-alert architecture across embedded devices, edge processing and backend services',
-      'Operational design for bounded offline buffering, device health and secure telemetry',
+      'Proposed sensor-to-recording architecture for building-motion data across embedded devices, edge processing and backend services',
+      'Design targets for bounded offline buffering, device health and secure telemetry, pending validation',
       'Public evidence boundary that excludes customer, deployment and safety-performance claims',
     ],
     media: [],
