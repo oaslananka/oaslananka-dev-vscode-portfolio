@@ -202,6 +202,20 @@ export default async function AboutPage() {
     });
   }
 
+  sections.push({
+    title: "AI automation and agent workflows",
+    body: (
+      <AboutSectionBody>
+        <p className={styles.paragraph}>
+          My AI automation work connects agents to engineering tools through
+          bounded interfaces, validation steps and reviewable evidence.
+          The <Link href="/ai-automation">AI automation and agent workflows</Link>
+          {" "}page links to implementation case studies and technical writing.
+        </p>
+      </AboutSectionBody>
+    ),
+  });
+
   if (writing.length > 0) {
     sections.push({
       title: 'Writing',

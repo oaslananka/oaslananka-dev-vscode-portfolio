@@ -1,6 +1,7 @@
 const STATIC_PUBLIC_PATHS = new Set([
   '/',
   '/about',
+  '/ai-automation',
   '/projects',
   '/articles',
   '/github',

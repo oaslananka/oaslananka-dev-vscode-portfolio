@@ -54,6 +54,7 @@ function canonicalLinks(): string[] {
   return [
     `- [Home](${absoluteUrl('/')}): portfolio overview and selected work`,
     `- [About](${absoluteUrl('/about')}): background, experience, and skills`,
+    `- [AI automation](${absoluteUrl('/ai-automation')}): agent workflows, MCP tooling and implementation evidence`,
     `- [Projects](${absoluteUrl('/projects')}): engineering project index`,
     `- [Articles](${absoluteUrl('/articles')}): technical writing index`,
     `- [GitHub](${absoluteUrl('/github')}): public repository activity`,
