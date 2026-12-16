@@ -46,14 +46,15 @@ export const authoritySettingsRefresh = {
     'KiCad automation',
     'sensor driver development',
     'structural health monitoring',
-    'earthquake early warning',
+    'building motion monitoring',
   ],
 } as const;
 
 export const projectAuthoritySections: Readonly<Record<string, string>> = {
   'sismo-smart': `## Evidence you can inspect
 
-- This case study documents the public sensor-to-alert architecture, technical ownership and verification boundary without exposing private deployments.
+- This case study documents the proposed sensor-to-recording architecture, technical ownership and validation boundary without suggesting a deployed early-warning service.
+- [Sismo Smart official website](https://sismosmart.com/en) describes its planned monitoring scope and explicitly distinguishes the concept from an advance earthquake-warning service.
 - [Production-First Edge AI](/articles/production-first-edge-ai) explains the device health, buffering, observability and recovery principles applied to connected physical systems.
 - The [ADXL355 Driver Family](/projects/adxl355) demonstrates the repeatable sensor-semantics and test-boundary work that supports reliable sensing software.
 
