@@ -5,116 +5,48 @@ import test from 'node:test';
 const read = (path: string) =>
   readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('Dependabot owns routine npm, GitHub Actions, and security updates', () => {
-  const config = read('.github/dependabot.yml');
-
-  assert.match(config, /package-ecosystem: ['"]npm['"]/);
-  assert.match(config, /package-ecosystem: ['"]github-actions['"]/);
-  assert.doesNotMatch(config, /open-pull-requests-limit: 0/);
-  assert.match(config, /open-pull-requests-limit: 5/);
-  assert.match(config, /interval: ['"]weekly['"]/);
-  assert.match(config, /default-days: 7/);
-  assert.match(config, /dependency-name: ['"]@types\/node['"]/);
-  assert.match(config, /version-update:semver-major/);
-  assert.match(config, /applies-to: version-updates/);
-  assert.match(config, /dependency-type: ['"]development['"]/);
-  assert.match(config, /applies-to: security-updates/);
-  assert.match(config, /nextjs-react:/);
-  assert.match(config, /drizzle-toolchain:/);
-  assert.match(config, /github-actions:/);
+test('Renovate owns routine npm, GitHub Actions, and security updates', () => {
+  const config = JSON.parse(read('renovate.json')) as {
+    extends: string[];
+    minimumReleaseAge: string;
+    automerge: boolean;
+    platformAutomerge: boolean;
+    vulnerabilityAlerts: { enabled: boolean };
+    packageRules: Array<{ matchDepNames?: string[]; matchUpdateTypes?: string[]; enabled?: boolean; minimumReleaseAge?: string }>;
+  };
+  assert.equal(existsSync(new URL('../.github/dependabot.yml', import.meta.url)), false);
+  assert.ok(config.extends.includes('group:allNonMajor'));
+  assert.equal(config.minimumReleaseAge, '7 days');
+  assert.equal(config.vulnerabilityAlerts.enabled, true);
+  const major = config.packageRules.find(rule => rule.matchUpdateTypes?.join() === 'major' && !rule.matchDepNames);
+  assert.equal(major?.minimumReleaseAge, '14 days');
+  // Keep Node type definitions aligned with the pinned Node 22 runtime.
+  const runtime = config.packageRules.find(rule => rule.matchDepNames?.includes('@types/node'));
+  assert.equal(runtime?.enabled, false);
+  assert.deepEqual(runtime?.matchUpdateTypes, ['major']);
 });
 
-test('credential-dependent Renovate automation is retired', () => {
-  assert.equal(existsSync(new URL('../renovate.json', import.meta.url)), false);
+test('dependency updates need no repository credential', () => {
   assert.equal(
     existsSync(new URL('../.github/workflows/renovate.yml', import.meta.url)),
     false,
   );
-
   for (const content of [
     read('README.md'),
     read('CONTRIBUTING.md'),
     read('docs/operations/dependency-and-static-analysis.md'),
   ]) {
-    assert.match(content, /Dependabot/);
+    assert.match(content, /Renovate/);
     assert.doesNotMatch(content, /RENOVATE_TOKEN/);
   }
 });
 
-test('Dependabot automatic queue admission is limited to a verified single patch', () => {
-  const config = read('.mergify.yml');
-  assert.doesNotMatch(config, /pull_request_rules:|autoqueue:/);
-  const admission = config.split('merge_protections_settings:\n')[1];
-  assert.equal(admission, [
-    '  auto_merge_conditions:',
-    '    - base = main',
-    '    - -draft',
-    '    - or:',
-    '        - author != dependabot[bot]',
-    '        - and:',
-    '            - author = dependabot[bot]',
-    '            - "#dependabot-dependency-name = 1"',
-    '            - "#dependabot-update-type = 1"',
-    '            - "dependabot-update-type = version-update:semver-patch"',
-    '            - "#files = 2"',
-    '            - files = package.json',
-    '            - files = package-lock.json',
-    '',
-  ].join('\n'));
-  const conditions = [...admission.matchAll(/^ {12}- (.+)$/gm)]
-    .map(([, value]) => value.replace(/^"|"$/g, ''));
-  assert.equal((config.match(/name: default$/gm) ?? []).length, 1);
-  assert.match(config, /mode: serial/);
-  assert.match(config, /max_parallel_checks: 1/);
-  assert.match(config, /batch_size: 1/);
-  assert.match(config, /max_checks_retries: 0/);
-  // Exercise the exact configured conjunction using documented list semantics.
-  type Metadata = {
-    base: string; draft: boolean; author: string;
-    'dependabot-dependency-name': string[]; 'dependabot-update-type': string[];
-    files: string[];
-  };
-  const patch: Metadata = {
-    base: 'main', draft: false, author: 'dependabot[bot]',
-    'dependabot-dependency-name': ['example'],
-    'dependabot-update-type': ['version-update:semver-patch'],
-    files: ['package.json', 'package-lock.json'],
-  };
-  const matches = (meta: Metadata) => meta.base === 'main' && !meta.draft && conditions.every(condition => {
-    if (condition === '-draft') return !meta.draft;
-    const [key, value] = condition.split(' = ');
-    if (key.startsWith('#')) {
-      const list = meta[key.slice(1) as keyof Metadata];
-      return Array.isArray(list) && list.length === Number(value);
-    }
-    const actual = meta[key as keyof Metadata];
-    return Array.isArray(actual) ? actual.includes(value) : actual === value;
-  });
-  const eligible = (meta: Metadata) =>
-    meta.base === 'main' && !meta.draft &&
-    (meta.author !== 'dependabot[bot]' || matches(meta));
-  assert.equal(matches(patch), true);
-  assert.equal(eligible(patch), true);
-  assert.equal(eligible({ ...patch, author: 'maintainer', files: ['README.md'] }), true);
-  assert.equal(eligible({ ...patch, author: 'maintainer', draft: true }), false);
-  assert.equal(eligible({ ...patch, author: 'maintainer', base: 'release' }), false);
-  for (const change of [
-    { base: 'release' }, { draft: true }, { author: 'other' },
-    { 'dependabot-dependency-name': [] },
-    { 'dependabot-dependency-name': ['example', 'other'] },
-    { 'dependabot-update-type': [] },
-    { 'dependabot-update-type': ['version-update:semver-major'] },
-    { 'dependabot-update-type': ['version-update:semver-minor'] },
-    { 'dependabot-update-type': ['version-update:semver-patch', 'version-update:semver-major'] },
-    { files: ['.github/workflows/ci.yml', 'package-lock.json'] },
-    { files: ['package.json', 'package-lock.json', '.github/workflows/ci.yml'] },
-    { files: ['package-lock.json'] },
-  ]) {
-    assert.equal(matches({ ...patch, ...change }), false, JSON.stringify(change));
-    if (!('author' in change)) {
-      assert.equal(eligible({ ...patch, ...change }), false, JSON.stringify(change));
-    }
-  }
+test('green dependency PRs merge through GitHub auto-merge, not a merge bot', () => {
+  const config = JSON.parse(read('renovate.json')) as { automerge: boolean; platformAutomerge: boolean; automergeType: string };
+  assert.equal(config.automerge, true);
+  assert.equal(config.platformAutomerge, true);
+  assert.equal(config.automergeType, 'pr');
+  assert.equal(existsSync(new URL('../.mergify.yml', import.meta.url)), false);
 });
 
 test('Sonar source scope excludes CI metadata and binary assets', () => {

@@ -4,15 +4,15 @@
 
 The repository supports Node.js `22.23.1` and npm `10.9.8`. The versions are declared in `package.json`, `.nvmrc`, and `.node-version`. CI installs dependencies only with `npm ci`.
 
-## Dependabot
+## Renovate
 
-`.github/dependabot.yml` is the source of truth for routine version updates and security-update pull requests. It does not require a repository PAT or Actions secret.
+`renovate.json` is the source of truth for routine version updates and security-update pull requests. The hosted Renovate app opens them, so no repository PAT or Actions secret is needed.
 
-Routine npm updates run weekly on Monday at 05:00 Europe/Istanbul with a seven-day release cooldown and a five-PR version-update limit. The policy keeps Next.js/React, Drizzle, and Sentry compatibility families together, groups low-risk development patch updates, and leaves other updates individually reviewable. Security updates are grouped separately and are not delayed by the routine version-update cooldown. `@types/node` major updates are ignored while the repository runtime remains pinned to Node 22; change that guard only as part of a coordinated Node runtime/toolchain major upgrade.
+Renovate runs every Monday between 03:00 and 07:00 Europe/Istanbul. Every non-major npm and GitHub Actions update arrives in one pull request after a seven-day release age. Majors open once a month, one PR each, after fourteen days on the registry. Node.js, npm and `@types/node` majors are not opened automatically while the runtime remains pinned to Node 22; change that only as part of a coordinated runtime/toolchain major upgrade. The lockfile refresh runs monthly, and security updates open at any time.
 
-GitHub Actions are checked separately every Monday at 05:30 Europe/Istanbul, also with a seven-day cooldown. Workflow actions stay pinned to immutable commit SHAs; Dependabot updates supported SHA references and their same-line version comments rather than replacing the repository's pinning policy.
+Workflow actions stay pinned to immutable commit SHAs; Renovate updates the SHA and its same-line version comment.
 
-Every dependency PR follows the normal protected `main` path and the same required CI/security checks as other pull requests. When enabled, Mergify Auto-Merge admits only single, positively identified npm patch updates from Dependabot touching exactly package.json and package-lock.json to the existing serial queue automatically; other dependency PRs require explicit maintainer queueing. See [merge queue operations](merge-queue.md). Lockfile changes remain reviewable with their dependency PR; automatic admission never bypasses GitHub protection.
+Renovate enables GitHub auto-merge on its pull requests. GitHub squash-merges a PR only after every required check passes on a head that is up to date with `main`, so a failing update stays open for review. See [merging pull requests](merge-queue.md). Dependabot alerts stay enabled for the security overview.
 
 ## Local hooks
 

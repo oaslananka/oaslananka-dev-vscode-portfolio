@@ -16,7 +16,7 @@ Describe the problem, the smallest chosen change, security/operational impact, t
 
 ## Dependencies
 
-Dependabot owns routine version updates and security updates. Routine npm and GitHub Actions updates use a seven-day cooldown and the same protected pull-request path as human-authored changes; there is no dependency-bot merge bypass. Do not force upgrades around failing checks or weaken security policy to make an update pass.
+Renovate owns routine version updates and security updates. Updates wait seven days after release and take the same protected pull-request path as human-authored changes; GitHub auto-merges them only after every required check passes, with no merge bypass. Do not force upgrades around failing checks or weaken security policy to make an update pass.
 
 ## Security reports
 
