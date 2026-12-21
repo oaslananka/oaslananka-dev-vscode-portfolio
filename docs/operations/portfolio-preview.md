@@ -38,6 +38,13 @@ branches descended from the Neon default branch named `production`,
 which is **not** the branch actually serving production traffic.
 This is an observation, not a permanent guarantee about new branches.
 
+On 2026-12-21 the owner made the serving branch the Neon default and
+named it `production`; the former default is now
+`production-old-archived`. New branches derived from the default
+therefore start from live data, including contact and login records, so
+any Neon-integration Preview branch must be treated as sensitive.
+December 2026 Preview deployments did not create Neon branches.
+
 A future live-parity acceptance must separately verify the running
 Preview database session identity and **provider-reported parent
 ancestry**, compare to the pinned production identity, and prove

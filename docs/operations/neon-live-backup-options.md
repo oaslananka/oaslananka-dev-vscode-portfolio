@@ -7,9 +7,10 @@ Status (2026-11-10): **Free encrypted recurring backups and independent recovery
 The authenticated Neon organization is on the **Free** plan. The actual
 Vercel/Doppler live database belongs to Neon project
 `jolly-mode-32445173`, branch `br-twilight-bar-as3ibvq8`, compute
-`ep-noisy-mode-ass01uqp`, database `neondb`. The Neon default
-`br-morning-hall-asyn6s2a` has different content and must not be used
-as the backup or restore source.
+`ep-noisy-mode-ass01uqp`, database `neondb`. Since 2026-12-21 this
+branch is named `production` and is the Neon default. The former default
+`br-morning-hall-asyn6s2a` (now `production-old-archived`, archived) has
+different content and must not be used as the backup or restore source.
 
 At inspection, the actual live branch had `protected=false`; the
 automatic native snapshot schedule was empty, PITR history was 21,600
@@ -70,7 +71,8 @@ endpoint, credentials, or data is needed for this recovery path.
 ## Release rules
 
 - No renaming or swapping Neon branches, updating live URLs or moving
-  computes to make labels match.
+  computes to make labels match. The 2026-12-21 metadata-only rename was
+  separately authorized by the owner (see ADR 0002).
 - No upgrade, deletion of the last backup, protection-mode mutation or
   schedule write without separate user authorization.
 - Before high-risk schema changes, verify an up-to-date backup of the
