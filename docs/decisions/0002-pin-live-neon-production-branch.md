@@ -61,7 +61,9 @@ new name and default flag are conveniences, not evidence.
 Because the Neon default is now the live branch, any branch created from
 the default, including Neon-integration Preview branches, starts from live
 data such as contact and login records. Treat such branches as sensitive
-(see Invariant 4).
+(see Invariant 4). To prevent this, the Neon project was disconnected from
+Vercel on 2026-12-21, so Preview deployments no longer get Neon branches.
+Do not reconnect it while the live branch is the default.
 
 ## Invariants
 
