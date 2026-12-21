@@ -1,0 +1,43 @@
+name: Install Playwright browsers
+description: >-
+  Installs the pinned Playwright browsers and their system packages using
+  only the Ubuntu archive, so an unavailable third-party apt repository on
+  the runner cannot fail the job.
+inputs:
+  browsers:
+    description: Space-separated Playwright browser names.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Limit apt to the Ubuntu archive
+      shell: bash
+      run: |
+        # Playwright's system dependencies come only from the Ubuntu archive.
+        # Third-party runner repositories (for example packages.microsoft.com)
+        # are not needed here and can make apt-get update fail.
+        shopt -s nullglob
+        for source in /etc/apt/sources.list.d/*; do
+          [ -f "$source" ] || continue
+          if ! grep -qE '(archive|security|ports)\.ubuntu\.com' "$source"; then
+            echo "Disabling apt source: $source"
+            sudo rm -f -- "$source"
+          fi
+        done
+
+    - name: Install browsers and system packages
+      shell: bash
+      env:
+        BROWSERS: ${{ inputs.browsers }}
+      run: |
+        # Retry transient Ubuntu mirror failures; browsers are version-pinned
+        # by the installed @playwright/test package.
+        read -r -a browsers <<< "$BROWSERS"
+        for attempt in 1 2 3; do
+          if ./node_modules/.bin/playwright install --with-deps "${browsers[@]}"; then
+            exit 0
+          fi
+          echo "Playwright install attempt $attempt failed; retrying."
+          sleep $((attempt * 15))
+        done
+        exit 1
