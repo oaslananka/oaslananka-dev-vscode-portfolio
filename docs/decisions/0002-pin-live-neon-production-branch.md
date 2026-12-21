@@ -1,6 +1,6 @@
 # ADR 0002: Keep the live Neon production branch explicitly pinned
 
-- Status: Accepted
+- Status: Accepted (amended 2026-12-21)
 - Date: 2026-10-19
 - Tracking issue: #41
 - Related: #39, #40
@@ -16,8 +16,8 @@ are **not interchangeable**.
 The live branch has its own read-write compute endpoint and a verified
 snapshot restored into an isolated branch. Production builds verify
 four-part project/branch/endpoint/database identity pins using the actual
-PostgreSQL session (PR #40). The live branch has an old restore-oriented
-display name that must not determine its present role.
+PostgreSQL session (PR #40). Until 2026-12-21 the live branch had an old restore-oriented
+display name. A display name never determines a branch's role.
 
 Preview branches may derive from the Neon *default* branch, meaning even
 passing preview builds do not establish live production data parity.
@@ -41,6 +41,28 @@ A future alignment requires its own data-reconciliation, downtime,
 backup/restore, rollback, credentials and application impact plan plus
 separate explicit user authorization. No such cutover is scheduled.
 
+## Amendment (2026-12-21)
+
+The owner explicitly authorized a metadata-only alignment:
+
+- The serving branch `br-twilight-bar-as3ibvq8` was renamed from
+  `restore-drill-pr34-snapshot-sep30-20261016` to `production` and set as
+  the Neon project default.
+- The previous default `br-morning-hall-asyn6s2a` (archived, divergent
+  content) was renamed from `production` to `production-old-archived`.
+  It was retained, not deleted, and remains non-authoritative for live data.
+
+No compute, endpoint, connection URL, credential, data, Doppler pin or
+Vercel pin changed. Afterwards both pooled and direct connections still
+reported the pinned project, branch, endpoint and database in a read-only
+session. The four-part identity pin remains the only source of truth; the
+new name and default flag are conveniences, not evidence.
+
+Because the Neon default is now the live branch, any branch created from
+the default, including Neon-integration Preview branches, starts from live
+data such as contact and login records. Treat such branches as sensitive
+(see Invariant 4).
+
 ## Invariants
 
 1. Release tools fail closed on mismatching or missing Neon identity pins.
@@ -63,9 +85,10 @@ separate explicit user authorization. No such cutover is scheduled.
 Benefits: zero traffic switching, credential churn, divergent-content
 overwrite, or loss of writes after the last snapshot.
 
-Tradeoffs: Neon console default is not live production; default-based
-preview branches may have different content. Explicit identity and
-preview-source validation remain mandatory.
+Tradeoffs: until the 2026-12-21 amendment, the Neon console default was
+not live production and default-based preview branches could have
+different content. Since then, default-based branches copy live data.
+Explicit identity and preview-source validation remain mandatory.
 
 Follow up on live branch protection/backup schedule and preview branch
 parentage separately. Reopen this decision only when a demonstrated

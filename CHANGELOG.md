@@ -12,6 +12,7 @@ All notable changes to this project are documented in this file.
 
 ### Repository hardening and governance
 
+- Documented the owner-approved Neon branch rename: the serving branch is now the default `production` branch, the former default is `production-old-archived`, and the production identity pins are unchanged.
 - Enforced protected `main` quality gates and documented the architecture, threat model, contribution/support workflow, service-level objectives, release process, and ownership boundaries.
 - Added executable client/server architecture boundary tests and a deterministic six-case agent task/evidence corpus validator integrated into `npm run verify`.
 - Made local Doppler guidance explicit and fail-safe when only production configuration is available, and made fresh-clone Node installation deterministic.

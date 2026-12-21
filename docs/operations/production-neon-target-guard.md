@@ -66,6 +66,8 @@ legitimate content edits. A mismatch requires fresh evidence and approval.
 
 Do not change, rename, finalize, move or swap Neon branches merely to make
 configuration match; such changes require separately approved recovery plans.
+The owner-approved 2026-12-21 rename and default change (see the ADR 0002
+amendment) changed branch metadata only; the identity pin did not change.
 
 A fingerprint check does not lock out writes between verification and SQL
 execution; arrange a maintenance window if concurrent changes matter.
@@ -76,4 +78,4 @@ A READY Vercel production build does not grant agent write access.
 
 ## Architecture decision
 
-[ADR 0002](../decisions/0002-pin-live-neon-production-branch.md) retains the serving branch and its compute instead of changing Neon default metadata or copying divergent content. Default-derived Preview branches are not necessarily production-equivalent; actual live branch protection and automatic snapshots are independent follow-up work.
+[ADR 0002](../decisions/0002-pin-live-neon-production-branch.md) retains the serving branch and its compute instead of changing Neon default metadata or copying divergent content. Default-derived Preview branches are not necessarily production-equivalent; actual live branch protection and automatic snapshots are independent follow-up work. Since 2026-12-21 the serving branch is also the Neon default and is named `production`; the identity pin, not the name or default flag, still decides the release target.

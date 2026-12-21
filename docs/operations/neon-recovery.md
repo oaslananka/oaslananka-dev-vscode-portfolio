@@ -1,6 +1,6 @@
 # Neon recovery runbook
 
-This project uses Neon for production plus isolated preview and recovery branches. Recovery checks must avoid writing to the **actual live production branch**, which can differ from the Neon default. See [ADR 0002](../decisions/0002-pin-live-neon-production-branch.md) and the [production identity guard](./production-neon-target-guard.md).
+This project uses Neon for production plus isolated preview and recovery branches. Recovery checks must avoid writing to the **actual live production branch**, which is identified by its pinned branch ID. Since 2026-12-21 that branch is also the Neon default, named `production`, but the default flag and name are not proof. See [ADR 0002](../decisions/0002-pin-live-neon-production-branch.md) and the [production identity guard](./production-neon-target-guard.md).
 
 ## Recovery layers
 
