@@ -40,10 +40,17 @@ This is an observation, not a permanent guarantee about new branches.
 
 On 2026-12-21 the owner made the serving branch the Neon default and
 named it `production`; the former default is now
-`production-old-archived`. New branches derived from the default
-therefore start from live data, including contact and login records, so
-any Neon-integration Preview branch must be treated as sensitive.
-December 2026 Preview deployments did not create Neon branches.
+`production-old-archived`. The Neon Vercel integration then created
+Preview branches from the live branch, copying live data, including
+contact and login records.
+
+The owner approved disconnecting the Neon project from Vercel the same
+day. Neon no longer creates Preview branches or sets Preview database
+variables, so Preview builds run without a database URL
+(`source=bundled-demo`). The Preview branches that had copied live data
+were deleted. Production is unaffected because its connection strings
+come from Doppler. Reconnecting the integration while the live branch is
+the Neon default would again copy live data into every Preview branch.
 
 A future live-parity acceptance must separately verify the running
 Preview database session identity and **provider-reported parent
