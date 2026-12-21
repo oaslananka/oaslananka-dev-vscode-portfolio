@@ -103,7 +103,9 @@ jobs:
         run: npm run test:homepage-density
 
       - name: Install Playwright browser
-        run: ./node_modules/.bin/playwright install --with-deps chromium
+        uses: ./.github/actions/install-playwright
+        with:
+          browsers: chromium
 
       - name: End-to-end tests
         run: npm run test:e2e
@@ -142,7 +144,9 @@ jobs:
         run: npm run build
 
       - name: Install pinned Chromium
-        run: ./node_modules/.bin/playwright install --with-deps chromium
+        uses: ./.github/actions/install-playwright
+        with:
+          browsers: chromium
 
       - name: Run visual regression tests
         run: npm run test:e2e:visual

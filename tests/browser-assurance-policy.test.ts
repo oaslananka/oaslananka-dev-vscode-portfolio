@@ -34,10 +34,8 @@ test('scheduled browser workflow installs Firefox and WebKit', () => {
   assert.match(workflow, /schedule:/);
   assert.match(workflow, /E2E_GITHUB_FIXTURE: 'true'/);
   assert.match(workflow, /npm ci --ignore-scripts/);
-  assert.match(
-    workflow,
-    /\.\/node_modules\/\.bin\/playwright install --with-deps chromium firefox webkit/,
-  );
+  assert.match(workflow, /uses: \.\/\.github\/actions\/install-playwright/);
+  assert.match(workflow, /browsers: chromium firefox webkit/);
   assert.match(workflow, /npm run test:e2e:visual/);
   assert.match(workflow, /npm run test:e2e:matrix/);
 });
@@ -49,9 +47,27 @@ test('CI isolates visual baselines from the mutable database E2E job', () => {
   assert.match(workflow, /VERCEL_ENV: development/);
   assert.match(workflow, /ALLOW_DEFAULT_CONTENT: 'true'/);
   assert.match(workflow, /npm ci --ignore-scripts/);
-  assert.match(
-    workflow,
-    /\.\/node_modules\/\.bin\/playwright install --with-deps chromium/,
-  );
+  assert.match(workflow, /uses: \.\/\.github\/actions\/install-playwright/);
+  assert.match(workflow, /browsers: chromium/);
   assert.match(workflow, /npm run test:e2e:visual/);
+});
+
+test('Playwright install action uses only the Ubuntu apt archive and retries', () => {
+  const action = read('.github/actions/install-playwright/action.yml');
+  assert.match(action, /using: composite/);
+  assert.match(action, /\/etc\/apt\/sources\.list\.d\/\*/);
+  assert.match(action, /\(archive\|security\|ports\)\\\.ubuntu\\\.com/);
+  assert.match(action, /mirror\\\+file:\/etc\/apt\/apt-mirrors\\\.txt/);
+  assert.match(action, /No Ubuntu apt source remains/);
+  assert.match(
+    action,
+    /\.\/node_modules\/\.bin\/playwright install --with-deps "\$\{browsers\[@\]\}"/,
+  );
+  assert.match(action, /for attempt in 1 2 3/);
+  for (const workflowPath of [
+    '.github/workflows/ci.yml',
+    '.github/workflows/browser-matrix.yml',
+  ]) {
+    assert.doesNotMatch(read(workflowPath), /playwright install --with-deps/);
+  }
 });

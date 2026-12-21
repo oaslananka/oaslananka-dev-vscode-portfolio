@@ -20,6 +20,7 @@ All notable changes to this project are documented in this file.
 
 ### CI and supply chain
 
+- Installed Playwright browsers through a shared action that uses only the Ubuntu apt archive and retries mirror failures, so an unavailable third-party runner repository cannot fail CI.
 - Moved dependency updates from Dependabot and the Mergify queue to grouped Renovate pull requests that GitHub auto-merges once the required checks pass.
 - Pinned all main CI jobs to the repository's exact Node.js version instead of the moving Node 22 line.
 - Enforced critical-module coverage thresholds in the required build job.
