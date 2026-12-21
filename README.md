@@ -130,7 +130,7 @@ Agent-facing Markdown endpoints, content negotiation, and privacy boundaries are
 
 ## Dependency and security automation
 
-Dependabot owns routine and security dependency updates. Routine npm and GitHub Actions updates run weekly with a seven-day cooldown; compatibility-sensitive npm packages are grouped for review, while major and production dependency changes still pass through the normal protected pull-request path. GitHub Actions remain pinned to immutable commit SHAs and Dependabot updates those references and their same-line version comments. The required quality gate uses `build`, CodeQL, `restore-drill`, `production-audit`, `pre-commit`, Semgrep, OSV Scanner, `sbom`, and `visual-regression`. SonarQube Cloud is advisory only and is not a required status check. See [the quality gate](./docs/operations/quality-gate.md) and [dependency automation and static analysis](./docs/operations/dependency-and-static-analysis.md).
+Renovate owns routine and security dependency updates. Every non-major npm and GitHub Actions update arrives in one weekly pull request after a seven-day release age, majors arrive monthly, and GitHub auto-merges each one once the required checks pass. GitHub Actions remain pinned to immutable commit SHAs and Renovate updates those references and their same-line version comments. The required quality gate uses `build`, CodeQL, `restore-drill`, `production-audit`, `pre-commit`, Semgrep, OSV Scanner, `sbom`, and `visual-regression`. SonarQube Cloud is advisory only and is not a required status check. See [the quality gate](./docs/operations/quality-gate.md) and [dependency automation and static analysis](./docs/operations/dependency-and-static-analysis.md).
 
 ## Scripts
 
