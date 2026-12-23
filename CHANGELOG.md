@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Security
+
+- Admin pages now verify the session where they read data, and the proxy covers every `/admin` path, including ones ending in a static-file extension.
+
 ### Media
 
 - Replaced the separate VPS media service with a private Vercel Blob store: the owner API stores uploads itself and the site serves them from `/media/`.

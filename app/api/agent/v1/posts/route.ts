@@ -1,4 +1,4 @@
-import { getAdminPosts } from '@/lib/admin/data';
+import { getAdminPosts } from '@/lib/admin/queries';
 import { agentRead } from '@/lib/agent-api/response';
 import { agentWrite } from '@/lib/agent-api/write';
 import { parseAgentDraftPostInput } from '@/lib/content-management/json-input';

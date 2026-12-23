@@ -1,4 +1,4 @@
-import { getAdminProjects } from '@/lib/admin/data';
+import { getAdminProjects } from '@/lib/admin/queries';
 import { agentRead } from '@/lib/agent-api/response';
 import { agentWrite } from '@/lib/agent-api/write';
 import { parseAgentDraftProjectInput } from '@/lib/content-management/json-input';

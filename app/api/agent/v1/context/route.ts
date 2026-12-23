@@ -4,7 +4,7 @@ import {
   getAdminProfile,
   getAdminProjects,
   getAdminSettings,
-} from '@/lib/admin/data';
+} from '@/lib/admin/queries';
 import { agentRead } from '@/lib/agent-api/response';
 
 export const runtime = 'nodejs';

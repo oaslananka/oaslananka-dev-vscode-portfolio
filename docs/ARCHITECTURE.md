@@ -20,7 +20,7 @@ This repository is a single Next.js web application. Keep it simple: public port
 ## Trust and dependency boundaries
 
 1. Public routes must not expose admin-only, contact-message, credential, or rate-limit state.
-2. Admin mutations authenticate before database access. The admin perimeter may additionally require a validated Cloudflare Access assertion; malformed or partial perimeter configuration fails closed.
+2. Admin mutations authenticate before database access, and admin page reads in `lib/admin/data.ts` verify the session themselves rather than relying on the proxy; `lib/admin/queries.ts` is only for the key-authenticated agent API. The admin perimeter may additionally require a validated Cloudflare Access assertion; malformed or partial perimeter configuration fails closed.
 3. Production secrets stay outside the repository. Local work must use an isolated non-production Doppler config and commands must select the intended config explicitly.
 4. Database migrations, seeds, integration tests, restore drills, and exploratory commands must never target production unless the operation is explicitly production-scoped, reviewed, and documented as safe.
 5. Production database readiness is checked before a production build; development/test builds use non-production or bundled test content and must not silently require production services.
