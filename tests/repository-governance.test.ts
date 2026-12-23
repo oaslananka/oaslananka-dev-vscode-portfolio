@@ -41,6 +41,21 @@ test('dependency updates need no repository credential', () => {
   }
 });
 
+test('Renovate never proposes Drizzle snapshot builds', () => {
+  const config = JSON.parse(read('renovate.json')) as {
+    packageRules: Array<{ matchPackageNames?: string[]; allowedVersions?: string }>;
+  };
+  const rule = config.packageRules.find((entry) => entry.matchPackageNames?.includes('drizzle-orm'));
+  assert.deepEqual(rule?.matchPackageNames, ['drizzle-orm', 'drizzle-kit']);
+  // Keep the pattern below identical to the one in renovate.json.
+  const excluded = /-[0-9a-f]{7,}$/;
+  assert.equal(rule?.allowedVersions, `!/${excluded.source}/`);
+  assert.ok(excluded.test('1.0.0-rc.5-ab785fc'));
+  for (const release of ['1.0.0-rc.5', '1.0.0-rc.6', '1.0.0']) {
+    assert.ok(!excluded.test(release), release);
+  }
+});
+
 test('green dependency PRs merge through GitHub auto-merge, not a merge bot', () => {
   const config = JSON.parse(read('renovate.json')) as { automerge: boolean; platformAutomerge: boolean; automergeType: string };
   assert.equal(config.automerge, true);

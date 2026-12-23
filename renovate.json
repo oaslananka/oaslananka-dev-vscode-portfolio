@@ -41,6 +41,12 @@
   },
   "packageRules": [
     {
+      "description": "Skip Drizzle snapshot builds such as 1.0.0-rc.5-ab785fc, which semver ranks above the newer release candidates",
+      "matchPackageNames": ["drizzle-orm", "drizzle-kit"],
+      "allowedVersions": "!/-[0-9a-f]{7,}$/",
+      "minimumReleaseAge": "7 days"
+    },
+    {
       "description": "Major updates come once a month, after two weeks on the registry, one PR each; they merge when CI passes",
       "matchUpdateTypes": [
         "major"
