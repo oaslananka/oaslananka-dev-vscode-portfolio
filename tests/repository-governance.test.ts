@@ -47,8 +47,9 @@ test('Renovate never proposes Drizzle snapshot builds', () => {
   };
   const rule = config.packageRules.find((entry) => entry.matchPackageNames?.includes('drizzle-orm'));
   assert.deepEqual(rule?.matchPackageNames, ['drizzle-orm', 'drizzle-kit']);
-  assert.match(rule?.allowedVersions ?? '', /^!\/.+\/$/);
-  const excluded = new RegExp(rule!.allowedVersions!.slice(2, -1));
+  // Keep the pattern below identical to the one in renovate.json.
+  const excluded = /-[0-9a-f]{7,}$/;
+  assert.equal(rule?.allowedVersions, `!/${excluded.source}/`);
   assert.ok(excluded.test('1.0.0-rc.5-ab785fc'));
   for (const release of ['1.0.0-rc.5', '1.0.0-rc.6', '1.0.0']) {
     assert.ok(!excluded.test(release), release);
