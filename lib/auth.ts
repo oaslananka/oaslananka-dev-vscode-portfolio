@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { SignJWT } from 'jose';
 
 import {
@@ -45,6 +46,13 @@ export async function destroySession(): Promise<void> {
 export async function isAuthenticated(): Promise<boolean> {
   const cookieStore = await cookies();
   return verifyToken(cookieStore.get(SESSION_COOKIE)?.value);
+}
+
+/** Send anonymous page requests to the login form. Use before admin reads. */
+export async function requireAdminSession(): Promise<void> {
+  if (!(await isAuthenticated())) {
+    redirect('/admin/login');
+  }
 }
 
 /** Throw if the caller is not authenticated. Use at the top of mutations. */

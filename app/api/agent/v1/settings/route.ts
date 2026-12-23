@@ -1,4 +1,4 @@
-import { getAdminSettings } from '@/lib/admin/data';
+import { getAdminSettings } from '@/lib/admin/queries';
 import { eq } from 'drizzle-orm';
 import { siteSettings as settingsTable } from '@/lib/db/schema';
 import { agentRead, AgentNotFoundError } from '@/lib/agent-api/response';

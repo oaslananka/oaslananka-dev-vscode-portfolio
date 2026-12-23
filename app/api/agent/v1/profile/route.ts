@@ -1,4 +1,4 @@
-import { getAdminProfile } from '@/lib/admin/data';
+import { getAdminProfile } from '@/lib/admin/queries';
 import { eq } from 'drizzle-orm';
 import { profile as profileTable } from '@/lib/db/schema';
 import { agentRead, AgentNotFoundError } from '@/lib/agent-api/response';

@@ -199,6 +199,8 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    // Every admin path, including ones that end like a static file.
+    '/admin/:path*',
     '/((?!api|_next/static|_next/image|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|xml|txt|json|webmanifest|mp4|woff|woff2)$).*)',
   ],
 };
