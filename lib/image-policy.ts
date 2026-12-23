@@ -1,6 +1,5 @@
 export const ALLOWED_REMOTE_IMAGE_HOSTNAMES = [
   'avatars.githubusercontent.com',
-  'media.oaslananka.dev',
 ] as const;
 
 const ALLOWED_REMOTE_IMAGE_HOSTNAME_SET = new Set<string>(
@@ -19,11 +18,6 @@ export function isAllowedImageSource(value: string): boolean {
 
   try {
     const url = new URL(source);
-    if (url.hostname === 'media.oaslananka.dev') {
-      return url.protocol === 'https:' && !url.username && !url.password
-        && !url.port && !url.search && !url.hash
-        && /^\/files\/[a-f0-9]{64}\.(png|jpg|webp)$/.test(url.pathname);
-    }
     return (
       url.protocol === 'https:' &&
       !url.username &&
