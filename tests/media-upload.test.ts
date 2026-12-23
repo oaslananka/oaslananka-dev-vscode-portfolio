@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 
 import { isAllowedImageSource } from '../lib/image-policy';
@@ -74,6 +76,17 @@ test('single and multi segment JPEG headers are accepted', async () => {
     const response = await handleMediaUpload(upload('image/jpeg', bytes), dependencies(store));
     assert.equal(response.status, 201);
     assert.equal((await response.json()).url, `/media/${sha(bytes)}.jpg`);
+  }
+});
+
+test('JPEG fill bytes, standalone markers and a real WebP are accepted', async () => {
+  const filled = Buffer.from('ffd8ffffffd0ffc0001208000100010301110002110103110100ffd9', 'hex');
+  const webp = readFileSync(path.join(process.cwd(), 'public/projects/sismo-smart/social-preview.webp'));
+  const cases: Array<[string, Buffer]> = [['image/jpeg', filled], ['image/webp', webp]];
+  for (const [mimeType, data] of cases) {
+    const { store } = memoryStore();
+    const response = await handleMediaUpload(upload(mimeType, data), dependencies(store));
+    assert.equal(response.status, 201, mimeType);
   }
 });
 

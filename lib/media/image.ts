@@ -38,14 +38,22 @@ function jpegStandalone(marker: number): boolean {
   return marker === 0x00 || marker === 0xd8 || (marker >= 0xd0 && marker <= 0xd7);
 }
 
+function hasJpegEnvelope(b: Buffer): boolean {
+  return b.length >= 24 && b[0] === 255 && b[1] === 216 && b.at(-2) === 255 && b.at(-1) === 217;
+}
+
+/** Index of the marker code that follows one or more 0xFF bytes. */
+function markerCodeIndex(b: Buffer, from: number): number {
+  let i = from;
+  while (b[i] === 255) i++;
+  return i;
+}
+
 function validJpeg(b: Buffer): boolean {
-  if (b.length < 24 || b[0] !== 255 || b[1] !== 216 || b.at(-2) !== 255 || b.at(-1) !== 217) {
-    return false;
-  }
+  if (!hasJpegEnvelope(b)) return false;
   for (let i = 2; i < b.length - 10;) {
     if (b[i] !== 255) return false;
-    i++;
-    while (b[i] === 255) i++;
+    i = markerCodeIndex(b, i);
     const marker = b[i];
     i++;
     if (JPEG_SCAN_OR_END.has(marker)) break;
@@ -76,12 +84,17 @@ function validWebp(b: Buffer): boolean {
   return false;
 }
 
-const VALIDATORS: Record<ImageMimeType, (data: Buffer) => boolean> = {
-  'image/png': validPng,
-  'image/jpeg': validJpeg,
-  'image/webp': validWebp,
-};
+function matchesType(data: Buffer, mimeType: ImageMimeType): boolean {
+  switch (mimeType) {
+    case 'image/png':
+      return validPng(data);
+    case 'image/jpeg':
+      return validJpeg(data);
+    case 'image/webp':
+      return validWebp(data);
+  }
+}
 
 export function isValidImage(data: Buffer, mimeType: ImageMimeType): boolean {
-  return data.length > 0 && data.length <= MAX_IMAGE_BYTES && VALIDATORS[mimeType](data);
+  return data.length > 0 && data.length <= MAX_IMAGE_BYTES && matchesType(data, mimeType);
 }
