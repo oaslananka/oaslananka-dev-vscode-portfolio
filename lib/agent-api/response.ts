@@ -1,16 +1,9 @@
 import { db } from '@/lib/db';
 import { verifyAgentContentReader } from './auth';
+import { agentJson, privateHeaders } from './json';
 import { isAgentWriteConfigured } from './write-policy';
 
-const privateHeaders = {
-  'Cache-Control': 'private, no-store',
-  'X-Robots-Tag': 'noindex, nofollow',
-  Vary: 'Authorization',
-};
-
-export function agentJson(body: unknown, status = 200): Response {
-  return Response.json(body, { status, headers: privateHeaders });
-}
+export { agentJson };
 
 export class AgentNotFoundError extends Error {}
 

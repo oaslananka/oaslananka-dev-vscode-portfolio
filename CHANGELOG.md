@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Media
+
+- Replaced the separate VPS media service with a private Vercel Blob store: the owner API stores uploads itself and the site serves them from `/media/`.
+- Committed local copies of the three SismoSmart images that lived on the retired media host.
+
 ### Content and presentation
 
 - Reconciled bundled portfolio defaults with the production CMS copy so fresh databases do not restore superseded wording.

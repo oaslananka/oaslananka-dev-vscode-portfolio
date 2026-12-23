@@ -18,9 +18,10 @@ All operations use the same fixed origin: `https://www.oaslananka.dev/`.
 - `POST /api/agent/v1/projects` and `/posts`: create unpublished drafts
   under their existing creation preconditions and approval flow.
 - `POST /api/agent/v1/media`: small PNG/JPEG/WebP raster upload.
-  The app relays bytes to the existing `media.oaslananka.dev` service with
-  its **separate** server-only `MEDIA_UPLOAD_TOKEN`; immutable public
-  URLs are returned. This never changes the CMS or publication state.
+  The app stores the bytes in its own private Vercel Blob store and returns an
+  immutable `/media/...` path. See
+  [media storage](./media-api-architecture.md). This never changes the CMS or
+  publication state.
 
 This is a single externally configured API, not a merger of separate upstream
 secrets or a new service. No DNS, database schema, paid infrastructure, or

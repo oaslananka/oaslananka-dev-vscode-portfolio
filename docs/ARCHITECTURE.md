@@ -5,6 +5,7 @@ This repository is a single Next.js web application. Keep it simple: public port
 ## Runtime map
 
 - `app/` — Next.js App Router entry points. Public pages live under `app/(site)/`; authenticated administration lives under `app/admin/`; scheduled maintenance endpoints live under `app/api/cron/`; machine-readable discovery routes such as `/AGENTS.md`, `/llms.txt`, and Markdown mirrors are also defined here.
+- `app/media/` with `lib/media/` — owner-uploaded images in a private Blob store, served from the site's own origin.
 - `components/` — reusable React UI. `components/admin/` is specific to the authenticated admin surface.
 - `lib/` — application/domain policies and server-side behavior: authentication, access policy, content/security policy, contact delivery, discovery, SEO, rate limiting, and related helpers.
 - `lib/admin/` — bounded admin validation, action state, and data helpers.

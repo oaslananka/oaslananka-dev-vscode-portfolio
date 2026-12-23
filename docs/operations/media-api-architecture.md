@@ -1,37 +1,38 @@
-# Portfolio media API architecture and acceptance (#48)
+# Portfolio media storage
 
-Status: proposed, implementation behind an unmerged feature PR. No public deployment or new secret has been provisioned yet.
+Images uploaded through the owner API are stored in a **private Vercel Blob store** and served by the portfolio itself. There is no separate media service or media hostname.
 
-## Motivation and deployment boundary
+## Flow
 
-The portfolio is a single Next.js app on Vercel with database-backed content; its local filesystem is not a durable upload destination. A new GitHub commit for each image triggers source-code CI/CD, which is inappropriate for routine content editing. The existing owned VPS has approximately 64 GiB disk headroom and an existing Cloudflare Tunnel Docker network named ops_internal. A small independently deployed media origin is the narrow exception to ADR 0001's single-application preference: **only immutable image bytes**, not CMS authorization, publication or business state, are moved out of Next.js.
+- Upload: `POST /api/agent/v1/media` (`lib/media/upload.ts`) with the existing agent write key.
+- Storage: pathname `media/<sha256>.<png|jpg|webp>`; the same bytes always map to the same immutable object. There is no overwrite, delete or listing API.
+- Read: `GET /media/<sha256>.<ext>` (`app/media/[name]/route.ts`), cached immutably by the Vercel CDN.
+- CMS fields store the returned local path, so no extra image host or CSP exception is needed. Uploading never changes content or publication state.
 
-Media origin: a standalone, non-root, read-only Docker container with a dedicated persistent volume on the owned VPS; no Docker host port. Later public hostname: exactly media.oaslananka.dev, routed only to the media service via the existing tunnel. The domain and route require a separate verification step. The Next.js app stores only validated public URLs in existing CMS fields. No new paid object-storage service and no Neon media blobs.
+## Controls
 
-## Threat boundary / v1 controls
+- The write API must be explicitly enabled; a read key cannot upload.
+- PNG, JPEG and WebP only. The bytes are checked against the declared type, with a 2 MiB image limit and bounded dimensions.
+- 10 uploads per minute per writer identity, and a 512 MiB total quota to stay below the plan's storage limit.
+- Served responses carry `nosniff` and a sandboxing Content-Security-Policy.
 
-- Upload calls occur server-to-server through Ops, not from an unrestricted browser. Provision a separate 64-byte random MEDIA_UPLOAD_TOKEN in Doppler. Never use an existing agent read/write credential for media. No secrets in code, PRs, browser JS or logs.
-- Accept POST /v1/media with a bounded JSON body and base64-encoded PNG, JPEG or WebP only. Enforce 2 MiB/image, 20 million pixels, dimensions at most 8192 each, 10 authenticated uploads/minute and a 512 MiB origin data cap. The service has one writer queue to prevent concurrent quota overruns.
-- Prevent traversal with generated SHA-256 filenames, fixed MIME mapping, exact GET route, NOFOLLOW open flags, non-root volume and no write access from other containers. Objects are immutable; duplicate uploads return the same URL. There is no delete/list/overwrite API.
-- Reject SVG uploads, HTML, arbitrary attachments, executable content and non-image MIME types. This is NOT a complete image-decoding or re-encoding gate; validation currently checks signatures, structural headers and bounds. Gate access to owner-only Ops and add raster decode/metadata stripping and corruption tests before any broader uploader role.
-- GET/HEAD objects are PUBLIC; use only genuinely public, reviewed assets. Hashing does not make a resource secret. Objects cannot be revoked instantly after CDN caching. Do not upload customer images, secrets, internal screens, personal documents or private circuit designs.
-- Return immutable caching plus ETag, Content-Type, X-Content-Type-Options: nosniff, a restrictive CSP and cross-origin image loading policy. No CORS upload permissions or directory listing. No developer-controlled remote-image hostnames in URLs.
-- Allowlist in Next.js is exact-host and constrained to /files/<sha256>.<png|jpg|webp>. Never expand to wildcard remote patterns.
-- Cloudflare may enforce additional upload body/rate/bot limits. Ensure configuration matches actual service limits. Default health check does not return token/configuration.
+## Setup
 
-## Rollout plan
+1. In Vercel, create a Blob store with **private** access and connect it to this project. Vercel then provides `BLOB_STORE_ID` and short-lived OIDC credentials; `BLOB_READ_WRITE_TOKEN` also works where OIDC is unavailable.
+2. Deploy, upload one harmless image through the API, and open the returned path.
 
-1. Merge the separate media-origin PR after npm verify, media server unit tests, pre-commit, build, and threat review. This does **not** turn on production uploads.
-2. Verify the Docker network, disk usage and basic retention. Create a restricted persistent Docker volume and a service-scoped media token in the already-used Doppler project/config. Do not copy production data into a local test.
-3. Stage the Docker Compose service on ops_internal, without a public DNS record, and check healthy. Run an authenticated upload with a synthetic harmless image through the internal Docker network; verify wrong-token/type and quota rejection. Restart container and verify persisted bytes.
-4. Configure encrypted VPS backup for the new media volume and encrypted replication to MSI; run an isolated restore and hash comparison.
-5. Add only a verified Cloudflare Tunnel hostname media.oaslananka.dev, routing to http://portfolio-media:8080. Verify GET/HEAD and public content caching. Verify that Ops management and other services were not exposed.
-6. Register a separate Ops generic API connection with fixed HTTPS origin and POST-only path /v1/media, injecting the Doppler token. A new image upload returns the immutable public URL for a reviewed CMS proposal.
-7. Deploy exact image origin allowlist and test Next Image processing, CSP, mobile rendering, and e2e media selection. New project drafts remain unpublished until separately approved.
-8. Measure actual consumption, quotas and operational incidents before raising limits or adding other media formats.
+Without a connected store the upload endpoint answers `503` and nothing else on the site changes.
 
-## Recovery and constraints
+On the Hobby plan, exceeding a Blob usage limit does not bill extra but suspends Blob access for 30 days, which would break uploaded images. Check the current limits in Vercel's documentation before raising the quota.
 
-Stop routing the Cloudflare hostname and stop the media service to suspend exposure. Leave the Docker volume intact for recovery; verify asset checksum and restore from backup before restarting. This feature does not alter Neon, Vercel production database identity, existing public image paths, the CMS approval system or PR #47 assets.
+## Legacy `media.oaslananka.dev` records
 
-No automatic media garbage collection, overwrite, public posting, video upload or SVG processing in v1. Those changes need new scopes, threat review and tests. Data deletion needs a separate approval and CDN/cache eviction policy.
+The earlier VPS media service is retired. Its host remains allowed by the image policy only so that existing CMS records stay editable. Point those records at the committed copies, then remove the host from `lib/image-policy.ts`, `lib/content-security-policy.ts` and `next.config.ts`, and delete the DNS record and `MEDIA_UPLOAD_TOKEN`.
+
+| Old file name (first 8 characters) | New path |
+| --- | --- |
+| `6cd46e96….webp` | `/projects/sismo-smart/device-hero.webp` |
+| `516f02a0….webp` | `/projects/sismo-smart/device-installation.webp` |
+| `f7072c58….webp` | `/projects/sismo-smart/social-preview.webp` |
+
+`social-preview.webp` is a copy recovered from the image cache, not the byte-identical original.

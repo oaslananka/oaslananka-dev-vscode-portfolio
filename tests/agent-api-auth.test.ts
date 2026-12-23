@@ -49,8 +49,9 @@ test('all agent API reads pass through the same authentication gate', () => {
 
 test('response layer fails closed and always sets private, non-indexed headers', () => {
   const source = readFileSync(path.join(process.cwd(), 'lib/agent-api/response.ts'), 'utf8');
-  assert.match(source, /'Cache-Control': 'private, no-store'/);
-  assert.match(source, /'X-Robots-Tag': 'noindex, nofollow'/);
+  const headers = readFileSync(path.join(process.cwd(), 'lib/agent-api/json.ts'), 'utf8');
+  assert.match(headers, /'Cache-Control': 'private, no-store'/);
+  assert.match(headers, /'X-Robots-Tag': 'noindex, nofollow'/);
   assert.match(source, /if \(!db\)/);
   assert.match(source, /verifyAgentContentReader\(/);
 });
