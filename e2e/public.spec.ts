@@ -430,3 +430,23 @@ test('privacy settings close with Escape and restore focus', async ({ page }) =>
   await expect(panel).toBeHidden();
   await expect(opener).toBeFocused();
 });
+
+test('the contribution total describes the trailing year, not its first calendar year', async ({ page }) => {
+  await page.route('https://github-contributions-api.jogruber.de/**', (route) =>
+    route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      json: {
+        total: { lastYear: 7 },
+        contributions: [
+          { date: '2025-12-31', count: 3, level: 1 },
+          { date: '2026-01-01', count: 4, level: 2 },
+        ],
+      },
+    }),
+  );
+
+  await page.goto('/github');
+  await page.getByRole('region', { name: /contribution calendar/i }).scrollIntoViewIfNeeded();
+
+  await expect(page.getByText('7 contributions in the last year')).toBeVisible();
+});
