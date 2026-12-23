@@ -55,7 +55,7 @@ export async function getAdminSettings(): Promise<SiteSettings | null> {
 
 export async function getAdminProjects(): Promise<Project[]> {
   if (!db) return [];
-  return db
+  return await db
     .select()
     .from(projectsTable)
     .orderBy(asc(projectsTable.sortOrder), asc(projectsTable.id));
@@ -73,7 +73,7 @@ export async function getAdminProject(id: number): Promise<Project | null> {
 
 export async function getAdminPosts(): Promise<Post[]> {
   if (!db) return [];
-  return db.select().from(postsTable).orderBy(desc(postsTable.updatedAt));
+  return await db.select().from(postsTable).orderBy(desc(postsTable.updatedAt));
 }
 
 export async function getAdminPost(id: number): Promise<Post | null> {
