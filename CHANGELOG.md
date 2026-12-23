@@ -16,6 +16,7 @@ All notable changes to this project are documented in this file.
 
 ### Content and presentation
 
+- The GitHub contribution total now reads "in the last year" instead of naming the first year of the range.
 - Reconciled bundled portfolio defaults with the production CMS copy so fresh databases do not restore superseded wording.
 - Tightened homepage engineering and delivery copy, normalized public terminology, and refreshed repository contribution templates.
 - Replaced promotional SEO wording with precise feature descriptions and removed the false-green dependency-automation state.

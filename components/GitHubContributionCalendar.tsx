@@ -67,7 +67,7 @@ export default function GitHubContributionCalendar({
           showMonthLabels={false}
           colorScheme="dark"
           labels={{
-            totalCount: '{{count}} contributions in {{year}}',
+            totalCount: '{{count}} contributions in the last year',
             legend: { less: 'Less', more: 'More' },
           }}
           theme={{
