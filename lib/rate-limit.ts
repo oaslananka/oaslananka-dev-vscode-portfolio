@@ -26,6 +26,12 @@ export const CONTACT_RATE_LIMIT = {
   maxAttempts: 5,
 } as const satisfies RateLimitPolicy;
 
+export const MEDIA_UPLOAD_RATE_LIMIT = {
+  scope: 'media-upload',
+  windowMs: 60 * 1000,
+  maxAttempts: 10,
+} as const satisfies RateLimitPolicy;
+
 export const RATE_LIMIT_RETENTION_MS = 24 * 60 * 60 * 1000;
 
 // A per-instance fallback supplements the durable database counter. It also
