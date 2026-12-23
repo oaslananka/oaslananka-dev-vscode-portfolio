@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file.
 
 - Replaced the separate VPS media service with a private Vercel Blob store: the owner API stores uploads itself and the site serves them from `/media/`.
 - Committed local copies of the three SismoSmart images that lived on the retired media host.
+- Removed the retired `media.oaslananka.dev` origin from the image policy, Content-Security-Policy and Next.js image configuration.
 
 ### Content and presentation
 

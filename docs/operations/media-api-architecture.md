@@ -25,14 +25,6 @@ Without a connected store the upload endpoint answers `503` and nothing else on 
 
 On the Hobby plan, exceeding a Blob usage limit does not bill extra but suspends Blob access for 30 days, which would break uploaded images. Check the current limits in Vercel's documentation before raising the quota.
 
-## Legacy `media.oaslananka.dev` records
+## Retired media host
 
-The earlier VPS media service is retired. Its host remains allowed by the image policy only so that existing CMS records stay editable. Point those records at the committed copies, then remove the host from `lib/image-policy.ts`, `lib/content-security-policy.ts` and `next.config.ts`, and delete the DNS record and `MEDIA_UPLOAD_TOKEN`.
-
-| Old file name (first 8 characters) | New path |
-| --- | --- |
-| `6cd46e96….webp` | `/projects/sismo-smart/device-hero.webp` |
-| `516f02a0….webp` | `/projects/sismo-smart/device-installation.webp` |
-| `f7072c58….webp` | `/projects/sismo-smart/social-preview.webp` |
-
-`social-preview.webp` is a copy recovered from the image cache, not the byte-identical original.
+The earlier VPS media service and its `media.oaslananka.dev` host are retired. The image policy no longer accepts that origin; the three SismoSmart images it served are committed under `public/projects/sismo-smart/`. `social-preview.webp` is a copy recovered from the image cache, not the byte-identical original.

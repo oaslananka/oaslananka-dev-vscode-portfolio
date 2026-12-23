@@ -7,7 +7,7 @@ test('approval UI groups every proposed field exactly once and preserves origina
   const patch = {
     title: 'BoardReadyOps', description: 'Hardware review',
     longDescription: '## Engineering problem\nA PCB review gate.',
-    coverImage: 'https://media.oaslananka.dev/files/' + 'a'.repeat(64) + '.jpg',
+    coverImage: '/media/' + 'a'.repeat(64) + '.jpg',
     media: [{ type: 'image', src: '/projects/test.png', alt: 'Test', width: 800, height: 450 }],
     outcomes: ['KiCad ERC/DRC'], published: false, customLegacyField: { a: 1 },
   };
