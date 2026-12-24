@@ -16,9 +16,9 @@
 }
 
 .hero {
-  min-height: calc(100dvh - 95px);
+  min-height: auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   border-bottom: 1px solid var(--explorer-border);
 }
 
@@ -39,7 +39,7 @@
 .heroInner {
   min-width: 0;
   width: 100%;
-  padding-block: 72px 64px;
+  padding-block: 48px 40px;
 }
 .eyebrowRow {
   display: flex;
@@ -53,7 +53,7 @@
 }
 
 .prompt {
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-weight: 700;
 }
 
@@ -86,7 +86,7 @@
 
 .role {
   margin: 16px 0 0;
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 18px;
   font-weight: 600;
@@ -126,7 +126,7 @@
 
 .primaryAction {
   background: var(--accent-color);
-  color: #11151b;
+  color: var(--accent-contrast-text, #ffffff);
   border: 1px solid var(--accent-color);
 }
 
@@ -181,7 +181,7 @@
 .capabilitySection,
 .engineeringSection,
 .writingSection {
-  padding-block: 72px;
+  padding-block: 48px;
   border-bottom: 1px solid var(--explorer-border);
 }
 
@@ -195,7 +195,7 @@
 
 .sectionLabel {
   margin: 0 0 8px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
@@ -223,7 +223,7 @@
 }
 
 .textLink:hover {
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 .projectGrid {
@@ -252,7 +252,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 .capabilityTop span {
@@ -281,38 +281,41 @@
 
 .principlesGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: 1fr;
+  gap: 14px;
 }
 
 .principle {
   min-width: 0;
-  padding: 26px;
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: 12px 28px;
+  padding: 24px 26px;
   background: var(--surface-raised, rgba(255, 255, 255, 0.035));
   border: 1px solid var(--explorer-border);
   border-radius: 6px;
 }
 
 .principleNumber {
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
 }
 
 .principle h3 {
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 20px;
   line-height: 1.35;
 }
 
 .principle p {
-  margin: 14px 0 20px;
+  margin: 0 0 14px;
   color: var(--text-secondary, rgba(255, 255, 255, 0.68));
   font-family: var(--font-sans, system-ui, sans-serif);
-  font-size: 14px;
-  line-height: 1.75;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 .principle .textLink {
@@ -336,7 +339,7 @@
 }
 
 .articleLink > div > span {
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 600;
@@ -358,7 +361,7 @@
 }
 
 .articleLink:hover > svg {
-  color: var(--accent-color);
+  color: var(--accent-text);
   transform: translateX(4px);
 }
 
@@ -371,7 +374,7 @@
 }
 
 .contactSection > svg {
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 @media (max-width: 980px) {
@@ -379,9 +382,13 @@
     grid-template-columns: 1fr;
   }
 
-  .capabilityGrid,
-  .principlesGrid {
+  .capabilityGrid {
     grid-template-columns: 1fr;
+  }
+
+  .principle {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .capability + .capability {
@@ -496,41 +503,47 @@
 
 .deliveryGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: 1fr;
+  gap: 14px;
 }
 
 .deliveryStage {
   min-width: 0;
-  padding: 26px;
-  border-top: 1px solid var(--explorer-border);
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: 12px 28px;
+  padding: 22px 24px;
+  background: var(--surface-raised, rgba(255, 255, 255, 0.035));
+  border: 1px solid var(--explorer-border);
+  border-radius: 6px;
 }
 
-.deliveryStage > span {
-  color: var(--accent-color);
+.deliveryStage > div > span {
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
 }
 
 .deliveryStage h4 {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 18px;
   line-height: 1.4;
 }
 
 .deliveryStage p {
-  margin: 12px 0 0;
+  margin: 0;
   color: var(--text-secondary, rgba(255, 255, 255, 0.68));
   font-family: var(--font-sans, system-ui, sans-serif);
-  font-size: 14px;
-  line-height: 1.75;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 @media (max-width: 980px) {
-  .deliveryGrid {
+  .deliveryStage {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
 
@@ -540,6 +553,6 @@
   }
 
   .deliveryStage {
-    padding: 22px 0;
+    padding: 20px;
   }
 }

@@ -197,7 +197,6 @@ test('portfolio revision migration matches canonical profile and Sismo data', as
   for (const expected of [
     defaultProfile.education,
     sismo.tags,
-    sismo.media,
     sismo.links,
   ]) {
     const actual = parsed.find(
@@ -205,6 +204,13 @@ test('portfolio revision migration matches canonical profile and Sismo data', as
     );
     assert.deepEqual(actual, expected);
   }
+  assert.match(
+    migration,
+    /\$portfolio\$\[\]\$portfolio\$::jsonb,\s*\$portfolio\$\[\]\$portfolio\$::jsonb/,
+    'migration must preserve the original empty Sismo media and links snapshot',
+  );
+  assert.equal(sismo.coverImage, '/projects/sismo-smart/device-hero.webp');
+  assert.equal(sismo.media[0]?.src, sismo.coverImage);
 });
 
 test('verified identity profiles cover every canonical public account', async () => {

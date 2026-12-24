@@ -1,6 +1,10 @@
 import { contentClusterMarkdownLines } from './content-relations';
-import { publicContactChannels } from './person-identity';
+import {
+  PERSON_ALTERNATE_NAME,
+  publicContactChannels,
+} from './person-identity';
 import { profileAvailabilityCopy } from './profile-content';
+import { articleSearchCopy, projectSearchCopy } from './seo-intent';
 import { absoluteUrl } from './site-config';
 
 interface DiscoveryProfile {
@@ -20,6 +24,8 @@ interface DiscoveryProject {
   slug: string;
   title: string;
   description: string;
+  repo?: string;
+  link?: string;
 }
 
 interface DiscoveryPost {
@@ -85,6 +91,8 @@ export function buildLlmsText({
     '',
     `Availability: ${escapeMarkdownText(profileAvailabilityCopy(profile.availableForWork))}`,
     '',
+    `This site is the canonical portfolio for ${escapeMarkdownText(profile.name)} (${escapeMarkdownText(PERSON_ALTERNATE_NAME)}). Case studies describe engineering scope, inspectable evidence and explicit non-claims. They are not manufacturing sign-off, safety certification or unverified field-performance reports.`,
+    '',
   ];
 
   if (profile.bio.length) {
@@ -137,8 +145,17 @@ export function buildLlmsText({
   if (projects.length) {
     lines.push('## Projects', '');
     projects.forEach((project) => {
+      const search = projectSearchCopy(project);
+      const repo = project.repo ? safePublicUrl(project.repo) : null;
+      const link = project.link ? safePublicUrl(project.link) : null;
+      const evidence = [
+        repo ? `source ${repo}` : '',
+        link ? `project link ${link}` : '',
+      ].filter(Boolean);
       lines.push(
-        `- [${escapeMarkdownText(project.title)}](${absoluteUrl(`/projects/${project.slug}`)}): ${escapeMarkdownText(project.description)}`,
+        `- [${escapeMarkdownText(project.title)}](${absoluteUrl(`/projects/${project.slug}`)}): ${escapeMarkdownText(search.description)}${
+          evidence.length ? ` Evidence: ${evidence.join('; ')}.` : ''
+        }`,
       );
     });
     lines.push('');
@@ -148,7 +165,7 @@ export function buildLlmsText({
     lines.push('## Articles', '');
     posts.forEach((post) => {
       lines.push(
-        `- [${escapeMarkdownText(post.title)}](${absoluteUrl(`/articles/${post.slug}`)}): ${escapeMarkdownText(post.excerpt)}`,
+        `- [${escapeMarkdownText(post.title)}](${absoluteUrl(`/articles/${post.slug}`)}): ${escapeMarkdownText(articleSearchCopy(post).description)}`,
       );
     });
     lines.push('');

@@ -3,7 +3,6 @@
   flex-direction: column;
   gap: 16px;
   width: 100%;
-  max-width: 520px;
 }
 
 .row {
@@ -54,7 +53,7 @@
 
 .textarea {
   resize: vertical;
-  min-height: 120px;
+  min-height: 168px;
   line-height: 1.6;
 }
 
@@ -73,7 +72,7 @@
   min-height: 44px;
   gap: 8px;
   background: var(--accent-color);
-  color: #0b0b0b;
+  color: var(--accent-contrast-text, #ffffff);
   border: none;
   border-radius: 8px;
   padding: 11px 22px;
@@ -111,7 +110,7 @@
   padding: 16px 18px;
   border-radius: 10px;
   font-size: 15px;
-  max-width: 520px;
+  max-width: none;
 }
 
 @media (max-width: 560px) {

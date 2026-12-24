@@ -1,6 +1,7 @@
 import { contentClusterMarkdownLines } from './content-relations';
 import type { Post, Profile, Project, SiteSettings } from './db/schema';
 import { escapeMarkdownText } from './discovery';
+import { articleSearchCopy, projectSearchCopy } from './seo-intent';
 import {
   HOMEPAGE_DELIVERY_INTRO,
   HOMEPAGE_DELIVERY_STAGES,
@@ -120,14 +121,14 @@ export function buildHomepageMarkdown(data: AgentDiscoveryData): string {
     '',
     ...projects.slice(0, 6).map(
       (project) =>
-        `- [${escapeMarkdownText(project.title)}](${absoluteUrl(`/projects/${project.slug}`)}): ${escapeMarkdownText(project.description)}`,
+        `- [${escapeMarkdownText(project.title)}](${absoluteUrl(`/projects/${project.slug}`)}): ${escapeMarkdownText(projectSearchCopy(project).description)}`,
     ),
     '',
     '## Recent articles',
     '',
     ...posts.slice(0, 6).map(
       (post) =>
-        `- [${escapeMarkdownText(post.title)}](${absoluteUrl(`/articles/${post.slug}`)}): ${escapeMarkdownText(post.excerpt)}`,
+        `- [${escapeMarkdownText(post.title)}](${absoluteUrl(`/articles/${post.slug}`)}): ${escapeMarkdownText(articleSearchCopy(post).description)}`,
     ),
     '',
     '## Sitemap',
@@ -170,14 +171,14 @@ export function buildMarkdownSitemap(data: AgentDiscoveryData): string {
     '',
     ...data.projects.map(
       (project) =>
-        `- [${escapeMarkdownText(project.title)}](${absoluteUrl(`/projects/${project.slug}`)}): ${escapeMarkdownText(project.description)}`,
+        `- [${escapeMarkdownText(project.title)}](${absoluteUrl(`/projects/${project.slug}`)}): ${escapeMarkdownText(projectSearchCopy(project).description)}`,
     ),
     '',
     '## Articles',
     '',
     ...data.posts.map(
       (post) =>
-        `- [${escapeMarkdownText(post.title)}](${absoluteUrl(`/articles/${post.slug}`)}): ${escapeMarkdownText(post.excerpt)}`,
+        `- [${escapeMarkdownText(post.title)}](${absoluteUrl(`/articles/${post.slug}`)}): ${escapeMarkdownText(articleSearchCopy(post).description)}`,
     ),
     '',
     '## Machine-readable resources',
@@ -264,7 +265,7 @@ export function buildLlmsFullText(data: AgentDiscoveryData): string {
       `Role: ${escapeMarkdownText(project.role)}`,
       `Tags: ${project.tags.map(escapeMarkdownText).join(', ')}`,
       '',
-      escapeMarkdownText(project.description),
+      escapeMarkdownText(projectSearchCopy(project).description),
       '',
     );
     if (project.outcomes.length) {
@@ -285,7 +286,7 @@ export function buildLlmsFullText(data: AgentDiscoveryData): string {
       `Updated: ${new Date(post.updatedAt).toISOString()}`,
       `Tags: ${post.tags.map(escapeMarkdownText).join(', ')}`,
       '',
-      escapeMarkdownText(post.excerpt),
+      escapeMarkdownText(articleSearchCopy(post).description),
       '',
       'Full article:',
       '',

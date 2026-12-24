@@ -25,7 +25,7 @@
 }
 
 .back:hover {
-  color: var(--accent-color);
+  color: var(--accent-text);
   transform: translateX(-2px);
 }
 
@@ -37,7 +37,7 @@
 .eyebrow,
 .sectionEyebrow {
   margin: 0 0 9px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
@@ -114,7 +114,7 @@
 
 .action svg {
   flex: 0 0 auto;
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 .cover {
@@ -234,7 +234,7 @@
 }
 
 .prose :global(a) {
-  color: var(--accent-color);
+  color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

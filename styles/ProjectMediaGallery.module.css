@@ -11,7 +11,7 @@
 
 .eyebrow {
   margin: 0 0 8px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;

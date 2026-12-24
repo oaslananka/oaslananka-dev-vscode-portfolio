@@ -201,15 +201,19 @@ export default async function HomePage() {
         <div className={styles.principlesGrid}>
           {HOMEPAGE_ENGINEERING_PRINCIPLES.map((principle, index) => (
             <article key={principle.title} className={styles.principle}>
-              <span className={styles.principleNumber}>
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3>{principle.title}</h3>
-              <p>{principle.body}</p>
-              <Link href={principle.href} className={styles.textLink}>
-                {principle.linkLabel}
-                <VscArrowRight size={16} aria-hidden="true" />
-              </Link>
+              <div>
+                <span className={styles.principleNumber}>
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3>{principle.title}</h3>
+              </div>
+              <div>
+                <p>{principle.body}</p>
+                <Link href={principle.href} className={styles.textLink}>
+                  {principle.linkLabel}
+                  <VscArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
             </article>
           ))}
         </div>
@@ -221,8 +225,10 @@ export default async function HomePage() {
         <div className={styles.deliveryGrid}>
           {HOMEPAGE_DELIVERY_STAGES.map((stage) => (
             <article key={stage.order} className={styles.deliveryStage}>
-              <span>{stage.order}</span>
-              <h4>{stage.title}</h4>
+              <div>
+                <span>{stage.order}</span>
+                <h4>{stage.title}</h4>
+              </div>
               <p>{stage.body}</p>
             </article>
           ))}

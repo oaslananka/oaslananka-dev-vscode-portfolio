@@ -36,7 +36,9 @@ const ProjectCard = ({
             sizes={featured
               ? '(max-width: 600px) calc(100vw - 4.5rem), (max-width: 980px) calc(100vw - 11rem), (max-width: 1500px) 24vw, 330px'
               : '(max-width: 600px) calc(100vw - 4.5rem), (max-width: 760px) calc(100vw - 11rem), 300px'}
-            className={styles.image}
+            className={`${styles.image} ${
+              project.slug === 'sismo-smart' ? styles.imageContain : ''
+            }`}
             unoptimized={project.coverImage.endsWith('.svg')}
           />
         ) : (

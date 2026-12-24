@@ -17,6 +17,7 @@ import {
 } from './person-identity';
 import { profileAvailabilityCopy } from './profile-content';
 import { normalizeCanonicalPublicPath } from './public-markdown-path';
+import { articleSearchCopy, projectSearchCopy } from './seo-intent';
 import { GITHUB_USERNAME, absoluteUrl } from './site-config';
 import { isSafeHttpsUrl } from './url-policy';
 
@@ -193,12 +194,12 @@ function buildAiAutomationMarkdown(data: AgentDiscoveryData): string {
   const evidence = resolveAiAutomationEvidence(data.projects, data.posts);
   return finish([
     ...frontmatter({
-      title: `AI Automation & AI Agent Workflows | ${data.profile.name}`,
+      title: `MCP Servers & AI Agent Workflows | ${data.profile.name}`,
       description: AI_AUTOMATION_DESCRIPTION,
       canonicalPath: '/ai-automation',
       updatedAt: data.profile.updatedAt,
     }),
-    '# AI automation and agent workflows',
+    '# MCP servers and AI agent workflows',
     '',
     `By [${escapeMarkdownText(data.profile.name)}](${absoluteUrl('/about')}) — also known as oaslananka.`,
     '',
@@ -254,7 +255,7 @@ function buildProjectsMarkdown(data: AgentDiscoveryData): string {
     ...data.projects.flatMap((project) => [
       `## [${escapeMarkdownText(project.title)}](${absoluteUrl(`/projects/${project.slug}`)})`,
       '',
-      escapeMarkdownText(project.description),
+      escapeMarkdownText(projectSearchCopy(project).description),
       '',
       `- Role: ${escapeMarkdownText(project.role || 'Project owner')}`,
       `- Technologies: ${project.tags.map(escapeMarkdownText).join(', ')}`,
@@ -271,17 +272,18 @@ function buildProjectMarkdown(
 ): string | null {
   const project = data.projects.find((candidate) => candidate.slug === slug);
   if (!project) return null;
+  const search = projectSearchCopy(project);
 
   return finish([
     ...frontmatter({
-      title: project.title,
-      description: project.description,
+      title: search.title,
+      description: search.description,
       canonicalPath,
       updatedAt: project.updatedAt,
     }),
     `# ${escapeMarkdownText(project.title)}`,
     '',
-    `> ${escapeMarkdownText(project.description)}`,
+    `> ${escapeMarkdownText(search.description)}`,
     '',
     `- Role: ${escapeMarkdownText(project.role || 'Project owner')}`,
     `- Technologies: ${project.tags.map(escapeMarkdownText).join(', ')}`,
@@ -332,7 +334,7 @@ function buildArticlesMarkdown(data: AgentDiscoveryData): string {
     ...data.posts.flatMap((post) => [
       `## [${escapeMarkdownText(post.title)}](${absoluteUrl(`/articles/${post.slug}`)})`,
       '',
-      escapeMarkdownText(post.excerpt),
+      escapeMarkdownText(articleSearchCopy(post).description),
       '',
       `- Published: ${new Date(post.publishedAt).toISOString()}`,
       `- Tags: ${post.tags.map(escapeMarkdownText).join(', ')}`,
@@ -349,17 +351,18 @@ function buildArticleMarkdown(
 ): string | null {
   const post = data.posts.find((candidate) => candidate.slug === slug);
   if (!post) return null;
+  const search = articleSearchCopy(post);
 
   return finish([
     ...frontmatter({
-      title: post.title,
-      description: post.excerpt,
+      title: search.title,
+      description: search.description,
       canonicalPath,
       updatedAt: post.updatedAt,
     }),
     `# ${escapeMarkdownText(post.title)}`,
     '',
-    `> ${escapeMarkdownText(post.excerpt)}`,
+    `> ${escapeMarkdownText(search.description)}`,
     '',
     `Published: ${new Date(post.publishedAt).toISOString()}`,
     '',

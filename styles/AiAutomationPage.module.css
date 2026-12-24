@@ -1,18 +1,18 @@
 .page { min-height: 100%; background: var(--main-bg); color: var(--text-color); }
 .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 64px clamp(24px, 5%, 72px) 80px; }
 .hero { padding-bottom: 44px; border-bottom: 1px solid var(--explorer-border); }
-.eyebrow { margin: 0 0 12px; color: var(--accent-color); font: 700 13px/1.5 var(--font-mono); text-transform: uppercase; }
+.eyebrow { margin: 0 0 12px; color: var(--accent-text); font: 700 13px/1.5 var(--font-mono); text-transform: uppercase; }
 .hero h1 { max-width: 860px; margin: 0; font: 760 clamp(30px, 5vw, 48px)/1.18 var(--font-sans); letter-spacing: -.02em; }
 .intro { max-width: 780px; color: var(--text-secondary); font: 400 16px/1.8 var(--font-sans); }
 .byline { max-width: 750px; margin: 20px 0; color: var(--text-secondary); font-size: 14px; line-height: 1.65; }
-.page a { color: var(--accent-color); text-underline-offset: 3px; }
+.page a { color: var(--accent-text); text-underline-offset: 3px; }
 .page a:focus-visible { outline: 2px solid var(--focus-color, var(--accent-color)); outline-offset: 4px; }
 .action { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 18px; margin-top: 8px; text-decoration: none; border: 1px solid var(--accent-color); border-radius: 6px; font-weight: 700; }
 .section { margin-top: 48px; }
 .section h2 { margin: 0 0 22px; font: 720 clamp(23px, 3vw, 30px)/1.28 var(--font-sans); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .card { padding: 22px; border: 1px solid var(--explorer-border); background: var(--surface-raised, var(--main-bg)); border-radius: 8px; }
-.number { color: var(--accent-color); font: 700 12px var(--font-mono); }
+.number { color: var(--accent-text); font: 700 12px var(--font-mono); }
 .card h3 { font-size: 18px; margin: 15px 0 10px; }
 .card p, .links p { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.8; }
 .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }

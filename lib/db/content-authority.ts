@@ -44,6 +44,8 @@ export const authoritySettingsRefresh = {
     'AI-assisted EDA',
     'Model Context Protocol',
     'KiCad automation',
+    'KiCad MCP server',
+    'EasyEDA MCP server',
     'sensor driver development',
     'structural health monitoring',
     'building motion monitoring',

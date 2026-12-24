@@ -22,7 +22,7 @@
 
 .back:hover {
   opacity: 1;
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 .header {
@@ -61,7 +61,7 @@
   padding: 3px 10px;
   border-radius: 999px;
   background: rgba(var(--accent-color-rgb), 0.14);
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 .prose {
@@ -95,7 +95,7 @@
 }
 
 .prose :global(a) {
-  color: var(--accent-color);
+  color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -204,7 +204,7 @@
 
 .author:hover,
 .author:focus-visible {
-  color: var(--accent-color);
+  color: var(--accent-text);
   opacity: 1;
 }
 
@@ -220,7 +220,7 @@
 
 .relatedEyebrow {
   margin: 0 0 8px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;

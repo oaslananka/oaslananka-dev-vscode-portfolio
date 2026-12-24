@@ -1,16 +1,16 @@
 .titlebar {
   background: var(--titlebar-bg);
   position: relative;
-  flex: 0 0 30px;
-  height: 30px;
-  padding: 0 0.5rem;
+  flex: 0 0 35px;
+  height: 35px;
+  padding: 0 0.35rem 0 0.6rem;
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: var(--text-primary, #fff);
+  gap: 0.35rem;
+  color: var(--text-primary, #cccccc);
   font-family: var(--font-sans);
-  font-size: 0.85rem;
-  border-bottom: 1px solid var(--border-color, #191d20);
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--border-color, #2b2b2b);
 }
 
 .icon {
@@ -18,26 +18,14 @@
 }
 
 .items {
-  flex: 1;
+  flex: 0 1 auto;
   display: flex;
   align-items: center;
-  margin-right: auto;
-  margin-left: 0.5rem;
-}
-
-.title {
-  position: absolute;
-  left: 50%;
-  max-width: 40vw;
-  text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  transform: translateX(-50%);
+  min-width: 0;
 }
 
 .items > * {
-  padding: 0 0.5rem;
+  padding: 0 0.45rem;
 }
 
 .menuItem {
@@ -51,17 +39,89 @@
 }
 
 .menuItem:hover,
-.menuItem:focus-visible {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
+.menuItem:focus-visible,
+.commandCenter:hover,
+.commandCenter:focus-visible {
+  background-color: var(--surface-hover, rgba(255, 255, 255, 0.08));
   outline: none;
 }
 
-.windowButtons {
-  flex: 1;
-  display: flex;
+.commandCenter {
+  appearance: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: min(420px, 38vw);
+  max-width: 46vw;
+  height: 24px;
+  padding: 0 12px;
+  border: 1px solid var(--border-color, #2b2b2b);
+  border-radius: 6px;
+  background: var(--surface-raised, #252526);
+  color: var(--text-muted, #9d9d9d);
+  font: inherit;
+  cursor: pointer;
+}
+
+.commandCenter span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.windowButtons {
   margin-left: auto;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.windowButtons span {
+  width: 46px;
+  height: 100%;
+  position: relative;
+}
+
+.minimize::before,
+.maximize::before,
+.close::before,
+.close::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+.minimize::before {
+  left: 17px;
+  right: 17px;
+  top: 17px;
+  height: 1px;
+}
+
+.maximize::before {
+  inset: 12px 17px;
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+.close::before,
+.close::after {
+  left: 22px;
+  top: 11px;
+  width: 1px;
+  height: 13px;
+}
+
+.close::before {
+  transform: rotate(45deg);
+}
+
+.close::after {
+  transform: rotate(-45deg);
 }
 
 .privacySlot {
@@ -74,43 +134,18 @@
   display: none;
 }
 
-.windowButtons * {
-  margin-left: 0.5rem;
-  height: 13px;
-  width: 13px;
-  border-radius: 50%;
-}
-
-.minimize {
-  background: #f1fa8c;
-  margin-left: auto;
-}
-
-.maximize {
-  background: #50fa7b;
-}
-
-.close {
-  background: #ff5555;
-}
-
 @media screen and (max-width: 900px) {
   .titlebar {
     flex-basis: 44px;
     height: 44px;
   }
 
-  .items {
-    flex: 0 0 auto;
-    margin-left: auto;
-    margin-right: 0;
-  }
-
   .items > span {
     display: none;
   }
 
-  .title {
+  .commandCenter {
+    min-width: 0;
     max-width: calc(100vw - 164px);
   }
 
@@ -152,13 +187,10 @@
     padding: env(safe-area-inset-top) 0.5rem 0;
   }
 
-  .title {
+  .commandCenter {
     max-width: calc(100vw - 112px);
     font-weight: 600;
-  }
-
-  .editorName {
-    display: none;
+    color: var(--text-color);
   }
 
   .menuItem {

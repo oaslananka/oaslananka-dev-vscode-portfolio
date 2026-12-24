@@ -59,7 +59,7 @@ The required application variables are:
 - **`SITE_URL`** — canonical production origin used for metadata, sitemap, robots, and absolute URLs.
 - **`NEXT_PUBLIC_GITHUB_USERNAME`** — GitHub handle.
 
-`NEXT_PUBLIC_SITE_URL` remains a temporary compatibility fallback for existing deployments; new configuration must use the server-only `SITE_URL` key. Optional variables include `ALLOW_DEFAULT_CONTENT` (local/test only), `INDEXNOW_DISABLED`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_META_PIXEL_ID`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`, `GITHUB_TOKEN`, `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`. `CRON_SECRET` is required on Vercel so the scheduled retention cleanup and durable contact-notification redrive jobs in `vercel.json` can run.
+`NEXT_PUBLIC_SITE_URL` remains a temporary compatibility fallback for existing deployments; new configuration must use the server-only `SITE_URL` key. Optional variables include `ALLOW_DEFAULT_CONTENT` (local/test only), `INDEXNOW_DISABLED`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_META_PIXEL_ID`, `BING_SITE_VERIFICATION`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`, `GITHUB_TOKEN`, `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`. `CRON_SECRET` is required on Vercel so the scheduled retention cleanup and durable contact-notification redrive jobs in `vercel.json` can run.
 
 ### 3. Set up the database
 

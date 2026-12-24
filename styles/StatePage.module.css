@@ -14,7 +14,7 @@
   font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
   font-size: 64px;
   font-weight: 700;
-  color: var(--accent-color);
+  color: var(--accent-text);
   line-height: 1;
 }
 
@@ -60,7 +60,7 @@
 .buttonPrimary {
   background: var(--accent-color);
   border-color: var(--accent-color);
-  color: #0b0b0b;
+  color: var(--accent-contrast-text, #ffffff);
 }
 
 /* loading skeleton */

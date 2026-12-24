@@ -65,7 +65,7 @@ const data: AgentDiscoveryData = {
     siteTitle: 'Test portfolio',
     siteDescription: 'Engineering portfolio.',
     keywords: ['engineering'],
-    defaultTheme: 'github-dark',
+    defaultTheme: 'dark-modern',
     ogHeading: '',
     updatedAt: now,
   },

@@ -37,7 +37,7 @@
 }
 
 .active {
-  border-left: 2px solid var(--accent-color);
+  background: var(--surface-hover, var(--sidebar-hover-bg));
   color: var(--text-primary, var(--text-color));
 }
 

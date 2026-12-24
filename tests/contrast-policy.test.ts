@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const read = (path: string) =>
@@ -65,5 +65,29 @@ test('flagged content uses theme-safe text and status tokens', () => {
   for (const state of ['success', 'error', 'warning']) {
     assert.match(admin, new RegExp(`var\\(--status-${state}-text\\)`));
     assert.match(admin, new RegExp(`var\\(--status-${state}-bg\\)`));
+  }
+});
+
+test('the default theme keeps accent-coloured text readable', () => {
+  const css = read('styles/themes.css');
+  const defaultTheme = css.slice(css.indexOf(':root'), css.indexOf("[data-theme='github-dark']"));
+  for (const surface of ['main-bg', 'surface-raised', 'explorer-bg']) {
+    const ratio = contrast(token(defaultTheme, 'accent-text'), token(defaultTheme, surface));
+    assert.ok(ratio >= 4.5, `accent text on --${surface} is ${ratio.toFixed(2)}`);
+  }
+});
+
+test('text never uses the accent fill colour directly', () => {
+  const css = read('styles/themes.css');
+  const themes = css.match(/\[data-theme='[^']+'\]\s*\{[^}]*\}/g) ?? [];
+  assert.ok(themes.length > 0);
+  for (const theme of themes) {
+    assert.match(theme, /--accent-text:/);
+  }
+
+  const styles = readdirSync(new URL('../styles/', import.meta.url))
+    .filter((file) => file.endsWith('.module.css'));
+  for (const file of styles) {
+    assert.doesNotMatch(read(`styles/${file}`), /(?<![-\w])color:\s*var\(--accent-color/, file);
   }
 });

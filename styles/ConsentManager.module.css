@@ -29,7 +29,7 @@
 .shield {
   flex: 0 0 auto;
   margin-top: 0.05rem;
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 .title {
@@ -70,7 +70,7 @@
 }
 
 .copy a:hover {
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 .actions {
@@ -151,7 +151,7 @@
 }
 
 .settingsButton:hover {
-  color: var(--accent-color);
+  color: var(--accent-text);
   background: var(--surface-hover, var(--sidebar-hover-bg));
 }
 

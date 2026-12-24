@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0d1117' },
+    { media: '(prefers-color-scheme: dark)', color: '#1f1f1f' },
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
   ],
   colorScheme: 'dark light',
@@ -60,7 +60,7 @@ export default async function RootLayout({
     >
       <head>
         <AgentDiscoveryLink />
-        <Script src="/theme-init.v1.js" strategy="beforeInteractive" />
+        <Script src="/theme-init.v2.js" strategy="beforeInteractive" />
         <JsonLd data={personJsonLd(profile)} />
         <JsonLd data={websiteJsonLd(settings, profile)} />
       </head>

@@ -114,6 +114,10 @@ export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || '';
 /** Meta (Facebook) Pixel id (empty string disables the pixel). */
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || '';
 
+/** Bing Webmaster Tools verification token (empty string omits the tag). */
+export const BING_SITE_VERIFICATION =
+  process.env.BING_SITE_VERIFICATION?.trim() || '';
+
 /** Build an absolute URL for a site-relative path. */
 export function absoluteUrl(path = ''): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
