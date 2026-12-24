@@ -22,6 +22,7 @@ import {
   breadcrumbJsonLd,
   buildPageMetadata,
 } from '@/lib/seo';
+import { articleSearchCopy } from '@/lib/seo-intent';
 import styles from '@/styles/ArticlePage.module.css';
 
 export const revalidate = 3600;
@@ -39,10 +40,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) notFound();
+  const search = articleSearchCopy(post);
 
   return buildPageMetadata({
-    title: post.title,
-    description: post.excerpt,
+    title: search.title,
+    description: search.description,
     path: `/articles/${slug}`,
     useFileConventionImage: true,
     type: 'article',

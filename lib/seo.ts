@@ -6,9 +6,25 @@ import {
   publicIdentityProfiles,
 } from './person-identity';
 import { advertisedMarkdownPath } from './public-markdown-path';
-import { SITE_URL, absoluteUrl } from './site-config';
+import {
+  BING_SITE_VERIFICATION,
+  SITE_URL,
+  absoluteUrl,
+} from './site-config';
 import type { Post, Profile, Project, SiteSettings } from './db/schema';
 import { isSafeHttpsUrl, isSafeResourceUrl } from './url-policy';
+
+const PROGRAMMING_LANGUAGE_TAGS = new Set([
+  'Python',
+  'TypeScript',
+  'C',
+  'C++',
+  'C / C++',
+  'Rust',
+  'Go',
+  'Kotlin',
+  'Node.js',
+]);
 
 export const PERSON_ID = absoluteUrl('/about#person');
 export const WEBSITE_ID = absoluteUrl('/#website');
@@ -176,6 +192,9 @@ export function buildRootMetadata(
     },
     robots: buildRobotsMetadata(isPreviewDeployment()),
     manifest: '/manifest.webmanifest',
+    ...(BING_SITE_VERIFICATION
+      ? { verification: { other: { 'msvalidate.01': BING_SITE_VERIFICATION } } }
+      : {}),
   };
 }
 
@@ -243,6 +262,20 @@ export function websiteJsonLd(settings: SiteSettings, profile: Profile) {
 
 export function projectJsonLd(project: Project, profile: Profile) {
   const url = absoluteUrl(`/projects/${project.slug}`);
+  const programmingLanguages = project.tags.filter((tag) =>
+    PROGRAMMING_LANGUAGE_TAGS.has(tag),
+  );
+  const packageUrls = project.links
+    .filter((link) => link.type === 'package' && isSafeHttpsUrl(link.url))
+    .map((link) => link.url);
+  const sameAs = [
+    ...(project.repo && isSafeHttpsUrl(project.repo) ? [project.repo] : []),
+    ...(project.link && isSafeHttpsUrl(project.link) ? [project.link] : []),
+    ...packageUrls,
+    ...project.links
+      .filter((link) => isSafeHttpsUrl(link.url))
+      .map((link) => link.url),
+  ].filter((value, index, values) => values.indexOf(value) === index);
 
   return {
     '@context': 'https://schema.org',
@@ -260,6 +293,11 @@ export function projectJsonLd(project: Project, profile: Profile) {
     ...(project.repo && isSafeHttpsUrl(project.repo)
       ? { codeRepository: project.repo }
       : {}),
+    ...(programmingLanguages.length
+      ? { programmingLanguage: programmingLanguages }
+      : {}),
+    ...(packageUrls[0] ? { downloadUrl: packageUrls[0] } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
     ...(project.tags.length ? { keywords: project.tags.join(', ') } : {}),
   };
 }

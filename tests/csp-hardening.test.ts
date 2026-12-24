@@ -11,10 +11,10 @@ const read = (path: string) =>
 
 test('theme bootstrap is an external versioned script with curated themes', () => {
   const layout = read('app/layout.tsx');
-  const bootstrap = read('public/theme-init.v1.js');
+  const bootstrap = read('public/theme-init.v2.js');
 
   assert.doesNotMatch(layout, /dangerouslySetInnerHTML/);
-  assert.match(layout, /src="\/theme-init\.v1\.js"/);
+  assert.match(layout, /src="\/theme-init\.v2\.js"/);
   assert.match(layout, /strategy="beforeInteractive"/);
   assert.match(layout, /data-default-theme=/);
   assert.match(
@@ -31,7 +31,7 @@ test('CSP blocks inline script attributes and caches the versioned bootstrap', (
   const assets = read('lib/static-assets.ts');
   assert.match(config, /buildPublicContentSecurityPolicy/);
   assert.match(config, /source: THEME_INIT_SCRIPT_PATH/);
-  assert.match(assets, /theme-init\.v1\.js/);
+  assert.match(assets, /theme-init\.v2\.js/);
   assert.match(assets, /public, max-age=31536000, immutable/);
 });
 
@@ -75,7 +75,7 @@ test('admin proxy forwards nonce CSP without making the root layout dynamic', ()
 });
 
 test('theme bootstrap applies saved, configured, and safe fallback themes', () => {
-  const sourceUrl = new URL('../public/theme-init.v1.js', import.meta.url);
+  const sourceUrl = new URL('../public/theme-init.v2.js', import.meta.url);
   const source = readFileSync(sourceUrl, 'utf8');
 
   const run = (savedTheme: string | null, configuredDefault: string) => {
@@ -97,7 +97,7 @@ test('theme bootstrap applies saved, configured, and safe fallback themes', () =
 });
 
 test('theme bootstrap remains best-effort when browser storage fails', () => {
-  const sourceUrl = new URL('../public/theme-init.v1.js', import.meta.url);
+  const sourceUrl = new URL('../public/theme-init.v2.js', import.meta.url);
   const dataset: Record<string, string> = { defaultTheme: 'nord' };
   vm.runInNewContext(
     readFileSync(sourceUrl, 'utf8'),
@@ -120,6 +120,6 @@ test('coverage policy includes the public theme bootstrap', async () => {
   };
   assert.match(
     packageJson.scripts['test:coverage'],
-    /--include='public\/theme-init\.v1\.js'/,
+    /--include='public\/theme-init\.v2\.js'/,
   );
 });

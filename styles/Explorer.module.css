@@ -58,8 +58,6 @@
 
 .file.active {
   background: var(--explorer-hover-bg);
-  border-left: 2px solid var(--accent-color);
-  padding-left: calc(1rem - 2px);
 }
 
 .chevron {

@@ -46,6 +46,11 @@
   transition: transform 240ms ease;
 }
 
+.imageContain {
+  object-fit: contain;
+  background: #05070a;
+}
+
 .card:hover .image {
   transform: scale(1.015);
 }
@@ -96,11 +101,16 @@
 
 .role {
   margin: 0 0 8px;
+  min-height: calc(1.45em * 2);
   color: var(--accent-color, #70a5eb);
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.45;
   text-transform: uppercase;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .title {

@@ -7,6 +7,12 @@ export interface ThemeInfo {
 
 export const THEMES = [
   {
+    name: 'Dark Modern',
+    theme: 'dark-modern',
+    icon: '/themes/dark-modern.png',
+    publisher: 'Microsoft',
+  },
+  {
     name: 'GitHub Dark',
     theme: 'github-dark',
     icon: '/themes/github-dark.png',
@@ -47,7 +53,7 @@ export const THEMES = [
 export type ThemeKey = (typeof THEMES)[number]['theme'];
 
 export const THEME_KEYS = THEMES.map((theme) => theme.theme) as ThemeKey[];
-export const DEFAULT_THEME: ThemeKey = 'github-dark';
+export const DEFAULT_THEME: ThemeKey = 'dark-modern';
 
 const THEME_KEY_SET = new Set<string>(THEME_KEYS);
 

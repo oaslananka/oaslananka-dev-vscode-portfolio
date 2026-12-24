@@ -25,26 +25,31 @@ export default async function ContactPage() {
   const profile = await getProfile();
 
   return (
-    <div className={styles.layout}>
+    <div className={styles.page}>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: 'Home', path: '/' },
           { name: 'Contact', path: '/contact' },
         ])}
       />
-      <h1 className={styles.pageTitle}>Contact Me</h1>
-      <p className={styles.pageSubtitle}>
-        {profileAvailabilityCopy(profile.availableForWork)}
-      </p>
       <div className={styles.container}>
-        <section className={styles.formColumn}>
-          <h2 className={styles.sectionTitle}>Send a message</h2>
-          <ContactForm />
-        </section>
-        <section className={styles.contactContainer}>
-          <h2 className={styles.sectionTitle}>Other contact channels</h2>
-          <ContactCode socials={publicContactChannels(profile)} />
-        </section>
+        <header className={styles.header}>
+          <p className={styles.eyebrow}>Contact</p>
+          <h1 className={styles.pageTitle}>Contact Me</h1>
+          <p className={styles.pageSubtitle}>
+            {profileAvailabilityCopy(profile.availableForWork)}
+          </p>
+        </header>
+        <div className={styles.grid}>
+          <section className={styles.panel}>
+            <h2 className={styles.sectionTitle}>Send a message</h2>
+            <ContactForm />
+          </section>
+          <section className={styles.panel}>
+            <h2 className={styles.sectionTitle}>Other contact channels</h2>
+            <ContactCode socials={publicContactChannels(profile)} />
+          </section>
+        </div>
       </div>
     </div>
   );

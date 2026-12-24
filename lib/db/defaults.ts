@@ -166,7 +166,7 @@ const baseDefaultProjects: DefaultProject[] = [
     slug: 'sismo-smart',
     title: 'Sismo Smart',
     description:
-      'An engineering case study of Sismo Smart\'s proposed building-motion recording and structural monitoring system, spanning sensing, edge data acquisition, secure telemetry and qualified review.',
+      'Sismo Smart is a building-motion recording and structural monitoring case study covering sensing hardware, edge acquisition, secure telemetry and qualified engineering review.',
     longDescription: `## The engineering problem
 
 Building-motion monitoring depends on a physical-to-digital measurement chain. Sensor noise, calibration, timing, placement, device health, connectivity and recording provenance determine whether acceleration data can support an engineering review. The proposed system must preserve interpretable measurements, expose degraded data quality and keep safety-sensitive conclusions within verified evidence. Sismo Smart is not an earthquake early-warning service, does not promise advance warnings and cannot certify a building safe.
@@ -192,8 +192,8 @@ This case study explains a proposed architecture, technical ownership and a veri
 Sismo Smart connects my civil and structural engineering background with embedded systems, device-to-cloud software and recent edge AI work. The public value of the case study is the complete system boundary and the discipline used to keep operational claims reviewable.`,
     role: 'Founder & Lead Engineer',
     logo: '',
-    coverImage: '',
-    coverImageAlt: '',
+    coverImage: '/projects/sismo-smart/device-hero.webp',
+    coverImageAlt: 'SismoSmart sensing device with status light and enclosure vents',
     link: '',
     repo: '',
     tags: ['Embedded Systems', 'IoT', 'Structural Health Monitoring', 'Edge AI'],
@@ -202,7 +202,24 @@ Sismo Smart connects my civil and structural engineering background with embedde
       'Design targets for bounded offline buffering, device health and secure telemetry, pending validation',
       'Public evidence boundary that excludes customer, deployment and safety-performance claims',
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        src: '/projects/sismo-smart/device-hero.webp',
+        alt: 'SismoSmart sensing device with status light and enclosure vents',
+        caption: 'The sensing device is the physical start of the proposed recording chain.',
+        width: 1036,
+        height: 1195,
+      },
+      {
+        type: 'image',
+        src: '/projects/sismo-smart/device-installation.webp',
+        alt: 'SismoSmart sensing device mounted on a vertical installation stem',
+        caption: 'A mounted device view shows the enclosure, status light and cable path.',
+        width: 1228,
+        height: 1424,
+      },
+    ],
     links: [],
     featured: true,
     sortOrder: -1,
@@ -211,7 +228,7 @@ Sismo Smart connects my civil and structural engineering background with embedde
     slug: 'kicad-mcp-pro',
     title: 'KiCad MCP Pro',
     description:
-      'An AI-ready MCP server and desktop workflow for inspecting, editing and validating KiCad projects with explicit engineering quality gates.',
+      'KiCad MCP Pro is an MCP server that lets AI agents inspect, edit and validate KiCad projects with native ERC/DRC checks and gated manufacturing exports.',
     longDescription: `## The engineering problem
 
 AI agents can reason about electronics, but useful KiCad automation needs more than file access. It needs project-aware context, controlled mutations, native ERC and DRC feedback, and a release path that does not confuse a fast first-pass review with engineering sign-off.
@@ -288,7 +305,7 @@ The project provides one installable surface for MCP clients, a local dashboard,
     slug: 'sky-track-vision',
     title: 'SkyTrackVision',
     description:
-      'A research framework that composes YOLOv8 perception, Kalman tracking, cascade PID control and LLM mission planning in AirSim.',
+      'SkyTrackVision is an edge computer-vision research framework that composes YOLOv8 perception, Kalman tracking, cascade PID control and LLM mission planning in AirSim.',
     longDescription: `## The research question
 
 Autonomous systems need high-level planning without putting a probabilistic model directly in the real-time control loop. SkyTrackVision explores how perception, deterministic control, safety evaluation and language-model planning can be composed without erasing those boundaries.
@@ -346,7 +363,7 @@ This is an open-source learning and research platform, not a production flight s
     slug: 'adxl355',
     title: 'ADXL355 Driver Family',
     description:
-      'A transport-agnostic ADXL355 driver family with a shared register model and consistent APIs across six languages.',
+      'The ADXL355 driver family keeps one shared register model and consistent sensor APIs across C, C++, Python, Rust, Node.js and Go.',
     longDescription: `## The portability problem
 
 Sensor integrations often drift when each language reimplements register constants, signed sample decoding and calibration independently. The goal of this project is to keep the ADXL355 behavior consistent across embedded and application runtimes.
@@ -396,7 +413,7 @@ The repository is a reusable driver family rather than a Python-only wrapper. It
     slug: 'kicad-studio-kit',
     title: 'KiCad Studio Kit',
     description:
-      'A released VS Code extension for navigating KiCad workspaces, inspecting design data and connecting editor workflows to KiCad MCP Pro.',
+      'KiCad Studio Kit is a VS Code extension for navigating KiCad workspaces, inspecting design data and connecting editor workflows to KiCad MCP Pro.',
     longDescription: `## The workflow problem
 
 KiCad projects contain connected schematic, board, BOM and validation artifacts, while a general-purpose editor sees only files. KiCad Studio Kit adds an engineering-aware workspace surface without trying to replace KiCad itself.
@@ -457,7 +474,7 @@ The extension provides a focused place to inspect project state, quality gates a
     slug: 'easyeda-mcp-pro',
     title: 'EasyEDA MCP Pro',
     description:
-      'A profile-gated MCP server and local bridge for inspecting, validating and deliberately modifying EasyEDA Pro hardware projects.',
+      'EasyEDA MCP Pro is an MCP server and local bridge that lets AI agents inspect, validate and deliberately modify EasyEDA Pro hardware projects under profile gates.',
     longDescription: `## The integration problem
 
 EasyEDA Pro exposes useful runtime APIs, but an AI integration needs a constrained bridge, clear read and write boundaries, and actionable validation results rather than unrestricted script execution.
@@ -509,7 +526,7 @@ The project supports inspection, BOM sourcing, ERC/DRC summaries and manufacturi
     slug: 'iot-cloud-monitor',
     title: 'IoT Cloud Monitor API',
     description:
-      'A staging-ready Express REST API for authenticated, owner-scoped IoT devices and numeric telemetry stored in MongoDB.',
+      'IoT Cloud Monitor is a staging-ready Express REST API for authenticated, owner-scoped IoT devices and numeric telemetry stored in MongoDB.',
     longDescription: `## The backend scope
 
 This project focuses on the service boundary behind an IoT product: authenticated users, owned devices and numeric telemetry. It is intentionally presented as a backend API rather than a finished monitoring dashboard.
@@ -581,7 +598,7 @@ const baseDefaultPosts: DefaultPost[] = [
     slug: 'ai-ready-mcp-server-for-kicad',
     title: 'Building an AI-Ready MCP Server for KiCad',
     excerpt:
-      'Why I wrapped KiCad in a Model Context Protocol server — and how it turns schematic, PCB and manufacturing workflows into tools an AI agent can actually use.',
+      'How a Model Context Protocol server turns KiCad schematic, PCB and manufacturing workflows into typed tools an AI agent can inspect and call.',
     coverImage: '/projects/kicad-mcp-pro/manufacturing-export.webp',
     tags: ['MCP', 'KiCad', 'EDA', 'AI'],
     published: true,
@@ -620,7 +637,7 @@ const baseDefaultPosts: DefaultPost[] = [
     slug: 'production-first-edge-ai',
     title: 'Production-First Edge AI: Lessons from the Field',
     excerpt:
-      'Lessons from connected and embedded systems, including recent edge AI work, on observability, failure handling, deployment, and recovery beyond the model.',
+      'Field lessons for production edge AI systems: offline buffering, device health, observability, failure handling, deployment and recovery beyond the model.',
     coverImage: '/projects/sky-track-vision/poster.webp',
     tags: ['Edge AI', 'IoT', 'Embedded'],
     published: true,
@@ -663,7 +680,7 @@ const baseDefaultPosts: DefaultPost[] = [
     slug: 'safe-ai-assisted-kicad-workflows',
     title: 'Designing Safe AI-Assisted KiCad Workflows',
     excerpt:
-      'A practical architecture for letting AI inspect and assist with PCB work without confusing tool execution with engineering approval.',
+      'A practical architecture for letting AI inspect and assist with KiCad PCB work without confusing tool execution with engineering approval.',
     coverImage: '/projects/kicad-mcp-pro/manufacturing-export.webp',
     tags: ['KiCad', 'MCP', 'Safety', 'EDA'],
     published: true,
@@ -722,7 +739,7 @@ The implementation, capability matrix and security documentation are available i
     slug: 'edge-vision-tracking-control-pipeline',
     title: 'From Detection to Control: An Edge Vision Tracking Pipeline',
     excerpt:
-      'How detection, state estimation, visual servoing, safety checks and an LLM mission layer fit together without sharing one timing loop.',
+      'How detection, state estimation, visual servoing, safety checks and an LLM mission layer fit together in an edge vision pipeline without sharing one timing loop.',
     coverImage: '/projects/sky-track-vision/poster.webp',
     tags: ['Computer Vision', 'Control', 'Edge AI', 'Robotics'],
     published: true,
@@ -773,7 +790,7 @@ The value of this architecture is the boundary: probabilistic perception and pla
     slug: 'cross-language-sensor-driver-design',
     title: 'Designing a Cross-Language Sensor Driver Family',
     excerpt:
-      'A shared register specification, transport boundary and golden vectors can keep C, Python, Rust, Node.js and Go implementations aligned.',
+      'How a shared register specification, transport boundary and golden vectors keep C, Python, Rust, Node.js and Go ADXL355 drivers aligned.',
     coverImage: '/projects/adxl355/driver-family.svg',
     tags: ['Embedded', 'Drivers', 'Testing', 'ADXL355'],
     published: true,
@@ -840,6 +857,6 @@ export const defaultSettings: DefaultSettings = {
   siteTitle: 'Osman Aslan — Edge AI & Embedded Systems Engineer',
   siteDescription: authoritySettingsRefresh.siteDescription,
   keywords: [...authoritySettingsRefresh.keywords],
-  defaultTheme: 'github-dark',
+  defaultTheme: 'dark-modern',
   ogHeading: '',
 };

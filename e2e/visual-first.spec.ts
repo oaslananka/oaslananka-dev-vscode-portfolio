@@ -44,3 +44,12 @@ test('homepage puts selected work before supplementary screenshots, without a he
   await expect(page.getByRole('link', { name: 'View selected work' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Systems with visible engineering evidence' })).toBeVisible();
 });
+
+test('homepage selected work starts inside the first desktop viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const work = page.getByRole('heading', { name: 'Systems with visible engineering evidence' });
+  await expect(work).toBeVisible();
+  const box = await work.boundingBox();
+  expect(box?.y ?? Number.POSITIVE_INFINITY).toBeLessThan(900);
+});

@@ -46,7 +46,7 @@ test('AI automation Markdown describes real evidence without offering unsupporte
     posts: [],
   });
   assert.equal(document?.canonicalPath, '/ai-automation');
-  assert.match(document?.body ?? '', /# AI automation and agent workflows/);
+  assert.match(document?.body ?? '', /# MCP servers and AI agent workflows/);
   assert.match(document?.body ?? '', /Osman Aslan/);
   assert.match(document?.body ?? '', /Native ERC\/DRC verification/);
   assert.doesNotMatch(document?.body ?? '', /guaranteed rankings|automated engineering approval/i);

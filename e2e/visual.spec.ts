@@ -11,7 +11,7 @@ test.beforeEach(async ({ page, browserName }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(
     ({ consent }) => {
-      localStorage.setItem('theme', 'github-dark');
+      localStorage.setItem('theme', 'dark-modern');
       localStorage.setItem('oaslananka:privacy-consent', consent);
     },
     { consent: stableConsent },
@@ -35,7 +35,7 @@ test('homepage mobile visual baseline', async ({ page }) => {
 test('command palette visual baseline', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
-  await page.getByRole('button', { name: /Open Command Palette/i }).click();
+  await page.getByRole('button', { name: 'Open Command Palette', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Command palette' });
   await expect(dialog.locator(':scope > div')).toHaveScreenshot('command-palette.png');
 });

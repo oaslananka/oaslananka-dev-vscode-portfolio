@@ -26,6 +26,7 @@ import {
   buildPageMetadata,
   projectJsonLd,
 } from '@/lib/seo';
+import { projectSearchCopy } from '@/lib/seo-intent';
 import { isSafeHttpsUrl } from '@/lib/url-policy';
 import styles from '@/styles/ProjectDetailPage.module.css';
 
@@ -44,10 +45,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
+  const search = projectSearchCopy(project);
 
   return buildPageMetadata({
-    title: project.title,
-    description: project.description,
+    title: search.title,
+    description: search.description,
     path: `/projects/${slug}`,
     useFileConventionImage: true,
   });
@@ -150,6 +152,7 @@ export default async function ProjectDetailPage({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.action}
+                data-analytics-outbound={resource.type}
               >
                 {resource.type === 'source' ? (
                   <VscGithub size={17} aria-hidden="true" />

@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Shortened the homepage hero so selected work starts in the first desktop viewport, and kept project-card roles to two aligned lines.
+- Gave GitHub Dark cards a raised surface, attached the committed Sismo Smart device photos, stacked the homepage engineering principles for scanning, and raised the contact message field.
+- Showed the full Sismo Smart device on project cards, stacked the homepage delivery stages for scanning, and aligned the contact page with the same heading and panel rhythm.
+- Updated the editor chrome to current VS Code: Dark Modern defaults, a title-bar command center, Windows window controls, and connected editor tabs. GitHub Dark remains available in Settings.
+- Tightened project, article, and AI-automation search titles and summaries, enriched software structured data and `llms.txt` evidence, and added consent-gated outbound click analytics plus optional Bing verification.
+
 ### Security
 
 - Admin pages now verify the session where they read data, and the proxy covers every `/admin` path, including ones ending in a static-file extension.

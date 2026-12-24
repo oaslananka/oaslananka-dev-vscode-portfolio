@@ -75,7 +75,7 @@ const settings: SiteSettings = {
   siteTitle: 'Oğuz Aslan Anka - Portfolio',
   siteDescription: 'Engineering portfolio and technical writing.',
   keywords: ['embedded systems', 'developer tooling'],
-  defaultTheme: 'github-dark',
+  defaultTheme: 'dark-modern',
   ogHeading: '',
   updatedAt: now,
 };
@@ -248,6 +248,8 @@ test('structured data uses stable linked entity identifiers', () => {
   assert.equal(website.author['@id'], PERSON_ID);
   assert.equal(software.author['@id'], PERSON_ID);
   assert.equal(software.url, absoluteUrl('/projects/safe-project'));
+  assert.deepEqual(software.programmingLanguage, ['TypeScript']);
+  assert.deepEqual(software.sameAs, ['https://github.com/oaslananka/safe-project']);
   assert.equal(article.author['@id'], PERSON_ID);
   assert.equal(article.image, absoluteUrl('/opengraph-image'));
 });
@@ -278,7 +280,9 @@ test('llms.txt uses canonical internal links and contains no injected headings',
   assert.doesNotMatch(text, /\n## Injected/);
   assert.doesNotMatch(text, /github\.com\/oaslananka\/safe-project\):/);
   assert.match(text, /\[RSS feed\]\(.*\/feed\.xml\)/);
+  assert.match(text, /canonical portfolio for Oğuz Aslan Anka \(oaslananka\)/);
   assert.match(text, /## Education/);
+  assert.match(text, /source https:\/\/github.com\/oaslananka\/safe-project/);
   assert.match(text, /Ege University/);
   assert.match(text, /Middle East Technical University/);
   assert.match(text, /Open to senior software, edge AI, embedded systems and technical leadership roles/);

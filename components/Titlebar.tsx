@@ -17,13 +17,14 @@ const Titlebar = ({ name, onOpenCommandPalette }: TitlebarProps) => {
         src="/logos/vscode_icon.svg"
         alt=""
         aria-hidden="true"
-        height={15}
-        width={15}
+        height={16}
+        width={16}
         className={styles.icon}
       />
       <nav className={styles.items} aria-label="Application menu">
         <span aria-hidden="true">File</span>
         <span aria-hidden="true">Edit</span>
+        <span aria-hidden="true">Selection</span>
         <button
           type="button"
           onClick={onOpenCommandPalette}
@@ -39,10 +40,16 @@ const Titlebar = ({ name, onOpenCommandPalette }: TitlebarProps) => {
         <span aria-hidden="true">Terminal</span>
         <span aria-hidden="true">Help</span>
       </nav>
-      <p className={styles.title}>
+      <button
+        type="button"
+        className={styles.commandCenter}
+        onClick={onOpenCommandPalette}
+        title="Open Command Palette (Ctrl+Shift+P)"
+        aria-label="Open Command Palette"
+      >
+        <VscSearch size={14} aria-hidden="true" />
         <span>{name}</span>
-        <span className={styles.editorName}> - Visual Studio Code</span>
-      </p>
+      </button>
       <div className={styles.windowButtons} aria-hidden="true">
         <span className={styles.minimize} />
         <span className={styles.maximize} />

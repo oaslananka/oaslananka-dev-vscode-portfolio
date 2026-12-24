@@ -58,5 +58,7 @@ The repository intentionally does not add a general-purpose dependency graph fra
 
 - `docs/operations/threat-model.md` — assets, trust boundaries, abuse cases, and residual external risk.
 - `docs/operations/service-level-objectives.md` — reliability targets, evidence expectations, and rollback triggers.
+- `docs/operations/agent-discovery.md` — public Markdown mirrors, `llms.txt`, and agent-facing discovery surfaces.
+- `docs/operations/search-and-analytics.md` — search-intent copy, Search Console, Bing verification, and consent-gated analytics.
 - `docs/decisions/0001-single-nextjs-application.md` — accepted deployment-architecture decision.
 - `evals/agent-tasks.json` — representative agent task/evidence contracts; the repository validates the corpus structure but does not claim measured agent success from this file alone.

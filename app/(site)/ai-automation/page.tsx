@@ -17,7 +17,7 @@ export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getProfile();
   return buildPageMetadata({
-    title: `AI Automation & AI Agent Workflows | ${profile.name}`,
+    title: `MCP Servers & AI Agent Workflows | ${profile.name}`,
     absoluteTitle: true,
     description: AI_AUTOMATION_DESCRIPTION,
     path: '/ai-automation',
@@ -62,7 +62,7 @@ export default async function AiAutomationPage() {
       <div className={styles.container}>
         <header className={styles.hero}>
           <p className={styles.eyebrow}>Engineering practice · AI agents · MCP</p>
-          <h1>AI automation and AI agent workflows</h1>
+          <h1>MCP servers and AI agent workflows</h1>
           <p className={styles.intro}>{AI_AUTOMATION_DESCRIPTION}</p>
           <p className={styles.byline}>
             By <Link href="/about">{profile.name} (oaslananka)</Link>.

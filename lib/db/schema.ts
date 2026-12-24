@@ -224,7 +224,7 @@ export const siteSettings = pgTable(
     siteTitle: text('site_title').notNull(),
     siteDescription: text('site_description').notNull(),
     keywords: jsonb('keywords').$type<string[]>().notNull().default([]),
-    defaultTheme: text('default_theme').notNull().default('github-dark'),
+    defaultTheme: text('default_theme').notNull().default('dark-modern'),
     ogHeading: text('og_heading').notNull().default(''),
     revision: integer('revision').notNull().default(1),
     updatedAt: timestamp('updated_at', { withTimezone: true })
@@ -239,7 +239,7 @@ export const siteSettings = pgTable(
     ),
     check(
       'site_settings_theme_check',
-      sql`${table.defaultTheme} in ('github-dark', 'dracula', 'ayu-dark', 'ayu-mirage', 'nord', 'night-owl')`,
+      sql`${table.defaultTheme} in ('dark-modern', 'github-dark', 'dracula', 'ayu-dark', 'ayu-mirage', 'nord', 'night-owl')`,
     ),
   ],
 );

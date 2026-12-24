@@ -11,6 +11,7 @@ import { VscCheck, VscClose, VscShield } from '@/components/UiIcons';
 
 import MetaPixel from '@/components/MetaPixel';
 import { CONTACT_SAVED_EVENT, reportContactLead } from '@/lib/contact-analytics';
+import { reportOutboundClick } from '@/lib/outbound-analytics';
 import styles from '@/styles/ConsentManager.module.css';
 
 type ConsentChoice = 'analytics' | 'essential';
@@ -302,6 +303,27 @@ export default function ConsentManager({
 
     window.addEventListener(CONTACT_SAVED_EVENT, onContactSaved);
     return () => window.removeEventListener(CONTACT_SAVED_EVENT, onContactSaved);
+  }, [choice, gaId, isAdminRoute]);
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest('a[data-analytics-outbound]');
+      if (!(link instanceof HTMLAnchorElement)) return;
+
+      reportOutboundClick({
+        choice,
+        gaId,
+        isAdminRoute,
+        href: link.href,
+        linkType: link.dataset.analyticsOutbound ?? 'outbound',
+        gtag: (window as TrackingWindow).gtag,
+      });
+    };
+
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
   }, [choice, gaId, isAdminRoute]);
 
   useEffect(() => {

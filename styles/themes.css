@@ -1,6 +1,54 @@
-/* GitHub Dark */
+/* Dark Modern — current VS Code default */
 :root {
   color-scheme: dark;
+  --main-bg: #1f1f1f;
+  --bg-text: rgba(255, 255, 255, 0.06);
+  --text-color: #cccccc;
+  --accent-color: #0078d4;
+  --accent-color-rgb: 0, 120, 212;
+  --accent-contrast-text: #ffffff;
+  --titlebar-bg: #181818;
+  --sidebar-bg: #181818;
+  --sidebar-hover-bg: #2a2d2e;
+  --explorer-bg: #181818;
+  --explorer-hover-bg: #2a2d2e;
+  --explorer-border: #2b2b2b;
+  --tabs-bg: #181818;
+  --tab-bg: #181818;
+  --tab-active-bg: #1f1f1f;
+  --tab-border: #2b2b2b;
+  --bottombar-bg: #181818;
+  --bottombar-border: #2b2b2b;
+  --button-bg: #0078d4;
+  --button-text: #ffffff;
+  --bottombar-hover-bg: #2a2d2e;
+  --scrollbar-track-bg: #1f1f1f;
+  --scrollbar-thumb-bg: #424242;
+  --article-bg: #1f1f1f;
+  --terminal-bg: #181818;
+  --terminal-header-bg: #181818;
+  --terminal-border: #2b2b2b;
+  --surface-canvas: var(--main-bg);
+  --surface-raised: #252526;
+  --surface-overlay: #1f1f1f;
+  --surface-hover: #2a2d2e;
+  --surface-inset: #181818;
+  --text-primary: var(--text-color);
+  --text-secondary: #cccccc;
+  --text-muted: #9d9d9d;
+  --status-success-text: #b7f7c8;
+  --status-success-bg: #173824;
+  --status-error-text: #ffc2c2;
+  --status-error-bg: #4a2020;
+  --status-warning-text: #ffe1a6;
+  --status-warning-bg: #46381e;
+  --border-color: var(--explorer-border, var(--bottombar-border));
+  --focus-ring: var(--accent-color);
+  --overlay-scrim: rgba(0, 0, 0, 0.62);
+}
+
+/* GitHub Dark */
+[data-theme='github-dark'] {
   --main-bg: #24292e;
   --bg-text: rgba(56, 58, 61, 0.35);
   --text-color: #efefef;
@@ -29,10 +77,12 @@
   --terminal-header-bg: #1f2428;
   --terminal-border: #1b1f23;
   --surface-canvas: var(--main-bg);
-  --surface-raised: var(--sidebar-bg);
+  --surface-raised: #2c333a;
   --surface-overlay: var(--explorer-bg);
-  --surface-hover: var(--sidebar-hover-bg);
+  --surface-hover: #343c44;
+  --surface-inset: #1c2126;
   --text-primary: var(--text-color);
+  --text-secondary: #c9d1d9;
   --text-muted: #b6bec9;
   --status-success-text: #b7f7c8;
   --status-success-bg: #173824;
@@ -78,8 +128,10 @@
   --surface-raised: var(--sidebar-bg);
   --surface-overlay: var(--explorer-bg);
   --surface-hover: var(--sidebar-hover-bg);
+  --surface-inset: #21222c;
   --border-color: var(--explorer-border);
   --text-primary: var(--text-color);
+  --text-secondary: #d5d8e6;
   --text-muted: #9aa5ce;
 }
 
@@ -116,8 +168,10 @@
   --surface-raised: #121820;
   --surface-overlay: #101620;
   --surface-hover: #171f2a;
+  --surface-inset: #101620;
   --border-color: #1b212c;
   --text-primary: var(--text-color);
+  --text-secondary: #c5cdd6;
   --text-muted: #8a9199;
 }
 
@@ -154,8 +208,10 @@
   --surface-raised: #262c3a;
   --surface-overlay: #232834;
   --surface-hover: #2d3444;
+  --surface-inset: #232834;
   --border-color: #151a24;
   --text-primary: var(--text-color);
+  --text-secondary: #c9cdd6;
   --text-muted: #959da6;
 }
 
@@ -192,8 +248,10 @@
   --surface-raised: #3b4252;
   --surface-overlay: #3b4252;
   --surface-hover: #434c5e;
+  --surface-inset: #3b4252;
   --border-color: rgba(136, 192, 208, 0.2);
   --text-primary: var(--text-color);
+  --text-secondary: #e5e9f0;
   --text-muted: #d8dee9;
 }
 
@@ -230,7 +288,9 @@
   --surface-raised: #0b2942;
   --surface-overlay: #0b2942;
   --surface-hover: #0e293f;
+  --surface-inset: #01111d;
   --border-color: #1b3a56;
   --text-primary: #d6deeb;
+  --text-secondary: #c5d0de;
   --text-muted: #89a4bb;
 }

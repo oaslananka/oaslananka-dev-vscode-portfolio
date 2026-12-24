@@ -1,7 +1,7 @@
 import type { Post, Project } from './db/schema';
 
 export const AI_AUTOMATION_DESCRIPTION =
-  'AI automation and AI agent workflows by Osman Aslan (oaslananka): MCP integrations, bounded engineering tool calls, validation gates and reviewable implementation evidence.';
+  'MCP servers and AI agent workflows by Osman Aslan (oaslananka): KiCad and EasyEDA integrations, bounded engineering tool calls, validation gates and reviewable implementation evidence.';
 
 export const AI_AUTOMATION_PRACTICES = [
   {

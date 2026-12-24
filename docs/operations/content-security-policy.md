@@ -6,7 +6,7 @@ so removing `script-src 'unsafe-inline'` would require per-request nonces and fo
 all pages into dynamic rendering.
 
 The application-owned theme bootstrap is therefore served from the versioned
-`/theme-init.v1.js` asset and cached immutably. The document exposes only an
+`/theme-init.v2.js` asset and cached immutably. The document exposes only an
 allowlisted `data-default-theme` value. `script-src-attr 'none'` blocks inline event
 handler attributes even while the temporary framework compatibility allowance
 remains.
