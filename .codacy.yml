@@ -10,3 +10,5 @@ engines:
       - "lib/db/migrations/20261016213000_agent-proposal-workflow/migration.sql"
       - "lib/db/migrations/20261016214500_agent-draft-creation/migration.sql"
       - "lib/db/migrations/20261017002000_agent-project-publication/migration.sql"
+      - "lib/db/migrations/20261224043000_dark-modern-default-theme/migration.sql"
+      - "lib/db/migrations/20261224050000_search-intent-copy/migration.sql"

@@ -323,7 +323,9 @@ export default function ConsentManager({
     };
 
     document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
+    return () => {
+      document.removeEventListener('click', onClick);
+    };
   }, [choice, gaId, isAdminRoute]);
 
   useEffect(() => {
