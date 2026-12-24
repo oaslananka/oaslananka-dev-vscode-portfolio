@@ -53,7 +53,7 @@ export default async function AdminMessagesPage() {
                   <strong>{message.name}</strong>{' '}
                   <a
                     href={`mailto:${message.email}`}
-                    style={{ color: 'var(--accent-color)' }}
+                    style={{ color: 'var(--accent-text)' }}
                   >
                     {message.email}
                   </a>

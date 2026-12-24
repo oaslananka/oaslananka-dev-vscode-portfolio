@@ -45,7 +45,7 @@ const Titlebar = ({ name, onOpenCommandPalette }: TitlebarProps) => {
         className={styles.commandCenter}
         onClick={onOpenCommandPalette}
         title="Open Command Palette (Ctrl+Shift+P)"
-        aria-label="Open Command Palette"
+        aria-label={`${name} — Open Command Palette`}
       >
         <VscSearch size={14} aria-hidden="true" />
         <span>{name}</span>

@@ -31,7 +31,7 @@
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: var(--accent-color);
+  color: var(--accent-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

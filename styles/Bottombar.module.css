@@ -60,7 +60,7 @@ a.section:focus-visible,
 }
 
 .sectionButton.active .icon {
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 @media screen and (max-width: 600px) {

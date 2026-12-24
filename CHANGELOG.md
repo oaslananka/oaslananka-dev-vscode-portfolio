@@ -10,6 +10,7 @@ All notable changes to this project are documented in this file.
 - Gave GitHub Dark cards a raised surface, attached the committed Sismo Smart device photos, stacked the homepage engineering principles for scanning, and raised the contact message field.
 - Showed the full Sismo Smart device on project cards, stacked the homepage delivery stages for scanning, and aligned the contact page with the same heading and panel rhythm.
 - Updated the editor chrome to current VS Code: Dark Modern defaults, a title-bar command center, Windows window controls, and connected editor tabs. GitHub Dark remains available in Settings.
+- Dark Modern writes links and accent text in the lighter VS Code link blue so they meet WCAG AA, and the command center's accessible name now includes its visible label.
 - Tightened project, article, and AI-automation search titles and summaries, enriched software structured data and `llms.txt` evidence, and added consent-gated outbound click analytics plus optional Bing verification.
 
 ### Security

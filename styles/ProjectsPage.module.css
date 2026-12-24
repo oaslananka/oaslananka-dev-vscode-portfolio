@@ -32,7 +32,7 @@
   display: grid;
   place-items: center;
   border-radius: 8px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   background: var(--surface-raised, rgba(255, 255, 255, 0.04));
   border: 1px solid var(--explorer-border);
 }
@@ -102,7 +102,7 @@
 
 .sectionEyebrow {
   margin: 0 0 7px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
@@ -180,7 +180,7 @@
 }
 
 .footerLink svg {
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 @media (max-width: 700px) {

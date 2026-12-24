@@ -57,7 +57,7 @@
 .navLinkActive {
   opacity: 1;
   background: rgba(var(--accent-color-rgb), 0.16);
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -83,7 +83,7 @@
 
 .subtitle {
   margin-top: 6px;
-  opacity: 0.6;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -229,7 +229,7 @@
 .buttonPrimary {
   background: var(--accent-color);
   border-color: var(--accent-color);
-  color: #0b0b0b;
+  color: var(--accent-contrast-text);
 }
 
 .buttonPrimary:hover {
@@ -349,7 +349,7 @@
 
 .statLabel {
   font-size: 13px;
-  opacity: 0.6;
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
@@ -396,7 +396,7 @@
 }
 
 .loginSubtitle {
-  opacity: 0.6;
+  color: var(--text-muted);
   font-size: 14px;
   margin-bottom: 24px;
 }
@@ -414,11 +414,10 @@
   border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;
-  color: inherit;
+  color: var(--text-muted);
   font: inherit;
   font-size: 13px;
   cursor: pointer;
-  opacity: 0.6;
 }
 
 .tab:focus-visible {
@@ -452,7 +451,7 @@
 }
 
 .preview a {
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 .preview code {

@@ -40,7 +40,7 @@
 .card:hover .number {
   background: rgba(var(--accent-color-rgb), 0.1);
   border-color: rgba(var(--accent-color-rgb), 0.3);
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 .imageWrapper {
@@ -91,7 +91,7 @@
 }
 
 .card:hover .title {
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 .description {
@@ -128,7 +128,7 @@
 }
 
 .stat svg {
-  color: var(--accent-color);
+  color: var(--accent-text);
   opacity: 0.6;
 }
 

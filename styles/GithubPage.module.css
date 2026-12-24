@@ -98,7 +98,7 @@
 }
 
 .statIcon {
-  color: var(--accent-color);
+  color: var(--accent-text);
   opacity: 0.7;
   margin-bottom: 12px;
 }
@@ -154,7 +154,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   text-decoration: none;
   font-size: 13px;
   font-weight: 500;
@@ -290,6 +290,6 @@
 }
 
 .errorState a {
-  color: var(--accent-color);
+  color: var(--accent-text);
   text-decoration: underline;
 }

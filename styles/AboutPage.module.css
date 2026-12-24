@@ -130,7 +130,7 @@
 .sectionNumber {
   font-family: var(--font-mono);
   font-size: 13px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-weight: 500;
 }
 
@@ -184,7 +184,7 @@
   display: inline-block;
   padding: 4px 10px;
   background: rgba(var(--accent-color-rgb), 0.1);
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-size: 13px;
   font-weight: 500;
   border-radius: 4px;
@@ -228,7 +228,7 @@
 }
 
 .expDesc strong {
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-weight: 500;
 }
 
@@ -279,7 +279,7 @@
 .skillTag:hover {
   background: rgba(var(--accent-color-rgb), 0.1);
   border-color: rgba(var(--accent-color-rgb), 0.3);
-  color: var(--accent-color);
+  color: var(--accent-text);
 }
 
 /* Writing Links */
@@ -322,7 +322,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   text-decoration: none;
   font-size: 15px;
   font-weight: 500;

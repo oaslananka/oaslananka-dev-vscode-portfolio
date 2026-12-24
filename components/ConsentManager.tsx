@@ -309,8 +309,8 @@ export default function ConsentManager({
     const onClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
-      const link = target.closest('a[data-analytics-outbound]');
-      if (!(link instanceof HTMLAnchorElement)) return;
+      const link = target.closest<HTMLAnchorElement>('a[data-analytics-outbound]');
+      if (!link) return;
 
       reportOutboundClick({
         choice,

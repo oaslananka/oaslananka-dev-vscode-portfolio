@@ -63,7 +63,7 @@
   height: 100%;
   display: grid;
   place-items: center;
-  color: var(--accent-color);
+  color: var(--accent-text);
   background: #171d25;
 }
 
@@ -102,7 +102,7 @@
 .role {
   margin: 0 0 8px;
   min-height: calc(1.45em * 2);
-  color: var(--accent-color, #70a5eb);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.45;
@@ -169,7 +169,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-size: 13.5px;
   font-weight: 700;
 }

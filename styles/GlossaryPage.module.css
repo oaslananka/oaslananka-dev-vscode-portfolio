@@ -19,7 +19,7 @@
 
 .eyebrow {
   margin: 0 0 10px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
@@ -48,7 +48,7 @@
 
 .group h2 {
   margin: 0 0 20px;
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 14px;
 }
@@ -86,7 +86,7 @@
 }
 
 .footer a {
-  color: var(--accent-color);
+  color: var(--accent-text);
   font-weight: 700;
   text-decoration: none;
 }
